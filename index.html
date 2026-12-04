@@ -66,9 +66,159 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/style.css?v=74" />
-  <link rel="stylesheet" href="/assets/exam-center.css?v=74" />
-  <link rel="stylesheet" href="/assets/pk9-rpg-3d.css?v=74" />
+  <link rel="stylesheet" href="/style.css?v=76" />
+  <link rel="stylesheet" href="/assets/exam-center.css?v=76" />
+  <link rel="stylesheet" href="/assets/pk9-rpg-3d.css?v=76" />
+
+  <!-- Critical Inline GPU Splash Screen (0ms render, transform + opacity only) -->
+  <style id="pk9-splash-critical">
+    #pk9-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.24), transparent 46%),
+        radial-gradient(circle at 82% 78%, rgba(212, 175, 55, 0.18), transparent 48%),
+        #070d1a;
+      color: #f8fafc;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    #pk9-splash.pk9-splash-hide {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .pk9-splash-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: min(92vw, 360px);
+      width: 100%;
+    }
+    .pk9-splash-orb {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pk9-splash-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: #38bdf8;
+      border-right-color: rgba(56, 189, 248, 0.35);
+      animation: pk9SplashSpin 1.45s linear infinite;
+      will-change: transform;
+    }
+    .pk9-splash-ring.inner {
+      inset: 10px;
+      border-width: 2px;
+      border-top-color: transparent;
+      border-bottom-color: #facc15;
+      border-left-color: rgba(250, 204, 21, 0.38);
+      animation: pk9SplashSpinRev 1.9s linear infinite;
+    }
+    .pk9-splash-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: #0f172a;
+      animation: pk9SplashPulse 2.2s ease-in-out infinite;
+      will-change: transform;
+    }
+    .pk9-splash-brand {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: linear-gradient(120deg, #ffffff 10%, #bae6fd 52%, #fde047 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .pk9-splash-sub {
+      margin: 0.32rem 0 1rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(203, 213, 225, 0.88);
+      letter-spacing: 0.01em;
+    }
+    .pk9-splash-bar {
+      width: min(76vw, 248px);
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+    .pk9-splash-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8, #facc15);
+      transform-origin: left center;
+      transform: scaleX(0.18);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #pk9-splash-status {
+      margin-top: 0.6rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #7dd3fc;
+      min-height: 1.1em;
+    }
+    .pk9-splash-dot {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.45;
+      will-change: transform, opacity;
+      animation: pk9SplashFloat 3.6s ease-in-out infinite;
+    }
+    .pk9-splash-dot.d1 { width: 8px; height: 8px; background: #38bdf8; top: 24%; left: 18%; }
+    .pk9-splash-dot.d2 { width: 6px; height: 6px; background: #facc15; top: 68%; right: 20%; animation-delay: 0.9s; }
+    .pk9-splash-dot.d3 { width: 7px; height: 7px; background: #34d399; bottom: 22%; left: 26%; animation-delay: 1.6s; }
+    @keyframes pk9SplashSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pk9SplashSpinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pk9SplashPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes pk9SplashFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+      50% { transform: translate3d(0, -14px, 0); opacity: 0.75; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pk9-splash-ring, .pk9-splash-ring.inner, .pk9-splash-logo, .pk9-splash-dot {
+        animation: none !important;
+      }
+      .pk9-splash-dot { display: none; }
+    }
+  </style>
 
   <!-- MathJax Configuration for LaTeX Formulas -->
   <script>
@@ -98,6 +248,64 @@
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
+  <!-- Branded GPU Splash Screen (0ms boot, auto-dismisses cleanly) -->
+  <div id="pk9-splash" role="status" aria-live="polite" aria-label="Đang tải Học Cùng Phúc K9">
+    <span class="pk9-splash-dot d1" aria-hidden="true"></span>
+    <span class="pk9-splash-dot d2" aria-hidden="true"></span>
+    <span class="pk9-splash-dot d3" aria-hidden="true"></span>
+    <div class="pk9-splash-inner">
+      <div class="pk9-splash-orb" aria-hidden="true">
+        <div class="pk9-splash-ring"></div>
+        <div class="pk9-splash-ring inner"></div>
+        <img class="pk9-splash-logo" src="/assets/logo-phuc-k9.png" alt="HỌC CÙNG PHÚC K9" width="60" height="60" />
+      </div>
+      <h1 class="pk9-splash-brand">HỌC CÙNG PHÚC K9</h1>
+      <p class="pk9-splash-sub">Video Bài Giảng · 228 Đề Thi Tự Chấm · AI &amp; BXH</p>
+      <div class="pk9-splash-bar" aria-hidden="true">
+        <div class="pk9-splash-fill" id="pk9-splash-fill"></div>
+      </div>
+      <div id="pk9-splash-status">Đang khởi động hệ sinh thái học tập 9+...</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var pct = 18;
+      var closed = false;
+      function updateBar(nextPct, label) {
+        if (closed) return;
+        var val = Math.max(pct, Math.min(100, Number(nextPct) || pct));
+        pct = val;
+        var fill = document.getElementById('pk9-splash-fill');
+        if (fill) fill.style.transform = 'scaleX(' + (val / 100).toFixed(3) + ')';
+        if (label) {
+          var st = document.getElementById('pk9-splash-status');
+          if (st) st.textContent = label;
+        }
+      }
+      function finishSplash() {
+        if (closed) return;
+        closed = true;
+        var fill = document.getElementById('pk9-splash-fill');
+        if (fill) fill.style.transform = 'scaleX(1)';
+        var el = document.getElementById('pk9-splash');
+        if (!el) return;
+        setTimeout(function () {
+          el.classList.add('pk9-splash-hide');
+          try { window.dispatchEvent(new Event('pk9-splash-done')); } catch (e) {}
+          setTimeout(function () {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 420);
+        }, 120);
+      }
+      window.PK9_SPLASH_PROGRESS = updateBar;
+      window.PK9_SPLASH_DONE = finishSplash;
+      window.addEventListener('DOMContentLoaded', function () {
+        updateBar(42, 'Đang tải kho đề & bảng xếp hạng...');
+      }, { once: true });
+      setTimeout(finishSplash, 3200);
+    })();
+  </script>
+
   <!-- Ambient Molecular & Constellation Atmosphere (Inspired by Modern Academic Dark Luxury UI) -->
   <div class="pk9-ambient-fx" aria-hidden="true">
     <svg class="pk9-ambient-svg pk9-ambient-svg-1" viewBox="0 0 260 260" fill="none">
@@ -581,15 +789,15 @@
 
   <!-- Core Scripts -->
   <script src="/assets/pk9-curriculum.js"></script>
-  <script src="/assets/pk9-exam-bank.js?v=74"></script>
+  <script src="/assets/pk9-exam-bank.js?v=76"></script>
   <script src="/assets/pk9-2k9-manifest.js"></script>
   <script src="/assets/pk9-2k8-curated.js"></script>
   <script src="/assets/pk9-2k8-dgnl.js"></script>
-  <script src="/assets/pk9-exam-tools.js?v=74"></script>
-  <script src="/assets/exam-center.js?v=74"></script>
-  <script src="/assets/pk9-rpg-models.js?v=74"></script>
-  <script src="/assets/pk9-rpg.js?v=74"></script>
-  <script src="/assets/pk9-app.js?v=74"></script>
-  <script src="/assets/pk9-bxh-ecosystem.js?v=74"></script>
+  <script src="/assets/pk9-exam-tools.js?v=76"></script>
+  <script src="/assets/exam-center.js?v=76"></script>
+  <script src="/assets/pk9-rpg-models.js?v=76"></script>
+  <script src="/assets/pk9-rpg.js?v=76"></script>
+  <script src="/assets/pk9-app.js?v=76"></script>
+  <script src="/assets/pk9-bxh-ecosystem.js?v=76"></script>
 </body>
 </html>
