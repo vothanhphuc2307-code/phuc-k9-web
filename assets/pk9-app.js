@@ -755,7 +755,14 @@
           if (!opts.skipUiSync) {
             updateHeaderAuthUI();
             if (APP.activeTab === 'home') renderHomeTab();
-            if (APP.activeTab === 'leaderboard') renderLeaderboardTab();
+            if (APP.activeTab === 'leaderboard') {
+              const lbPane = document.getElementById('tab-leaderboard');
+              if (opts.quiet && lbPane) lbPane.classList.add('pk9-lb-quiet');
+              renderLeaderboardTab();
+              if (opts.quiet && lbPane) {
+                requestAnimationFrame(() => setTimeout(() => lbPane.classList.remove('pk9-lb-quiet'), 600));
+              }
+            }
           }
           if (!opts.quiet) {
             toast('🏆 Đã cập nhật Bảng Xếp Hạng mới nhất!', 'success');
@@ -845,6 +852,150 @@
       }
     }
   }
+
+  function getVnDateKeyOffset(offsetDays = 0) {
+    const vn = new Date(Date.now() + 7 * 3600000 + offsetDays * 86400000);
+    return vn.toISOString().slice(0, 10);
+  }
+
+  let _autoCheckinBannerTimer = null;
+  function showAutoCheckinBanner(payload = {}) {
+    if (document.querySelector('.pk9-ban-overlay')) return;
+    let banner = document.getElementById('pk9-auto-checkin-banner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'pk9-auto-checkin-banner';
+      banner.className = 'pk9-auto-checkin-banner';
+      banner.setAttribute('role', 'status');
+      banner.setAttribute('aria-live', 'polite');
+      document.body.appendChild(banner);
+    }
+    const isGuest = Boolean(payload.guest);
+    const streak = Math.max(1, Number(payload.streak || 1));
+    if (isGuest) {
+      banner.innerHTML = `
+        <div class="pk9-acb-ico">🔥</div>
+        <div class="pk9-acb-body">
+          <div class="pk9-acb-title">Điểm danh Khách tự động • Ngày ${streak}</div>
+          <div class="pk9-acb-sub">Đăng nhập để lưu Streak &amp; tự cộng +30🪙 +1💎 +15 EXP +10 ĐXH Tuần lên BXH!</div>
+        </div>
+        <button type="button" class="pk9-acb-cta" data-open-auth="login">Nhận thưởng</button>
+        <button type="button" class="pk9-acb-close" aria-label="Đóng thông báo">✕</button>
+      `;
+    } else {
+      const g = payload.granted || {};
+      const gold = Number(g.gold || 30);
+      const diamonds = Number(g.diamonds || 1);
+      const xp = Number(g.xp || 0);
+      const dxh = Number(payload.dxh_earned || 0);
+      const pills = [
+        `<span class="pk9-acb-pill gold">+${gold} 🪙</span>`,
+        diamonds > 0 ? `<span class="pk9-acb-pill dia">+${diamonds} 💎</span>` : '',
+        xp > 0 ? `<span class="pk9-acb-pill xp">+${xp} EXP</span>` : '',
+        dxh > 0 ? `<span class="pk9-acb-pill dxh">+${dxh} ĐXH Tuần</span>` : ''
+      ].filter(Boolean).join('');
+      banner.innerHTML = `
+        <div class="pk9-acb-ico">${payload.bonusDay ? '🎉' : '🔥'}</div>
+        <div class="pk9-acb-body">
+          <div class="pk9-acb-title">
+            ${payload.bonusDay ? 'Quà Chuỗi 7 Ngày! Tự Động Điểm Danh' : 'Điểm Danh Tự Động Thành Công!'}
+            <span class="pk9-acb-streak">Streak ${streak}</span>
+          </div>
+          <div class="pk9-acb-pills">${pills}</div>
+        </div>
+        <button type="button" class="pk9-acb-close" aria-label="Đóng thông báo">✕</button>
+      `;
+    }
+    const hideBanner = () => {
+      banner.classList.remove('open');
+      if (_autoCheckinBannerTimer) {
+        clearTimeout(_autoCheckinBannerTimer);
+        _autoCheckinBannerTimer = null;
+      }
+    };
+    const closeBtn = banner.querySelector('.pk9-acb-close');
+    if (closeBtn) closeBtn.onclick = hideBanner;
+    const ctaBtn = banner.querySelector('.pk9-acb-cta');
+    if (ctaBtn) ctaBtn.addEventListener('click', hideBanner, { once: true });
+
+    requestAnimationFrame(() => banner.classList.add('open'));
+    if (_autoCheckinBannerTimer) clearTimeout(_autoCheckinBannerTimer);
+    _autoCheckinBannerTimer = setTimeout(hideBanner, isGuest ? 6200 : 5500);
+  }
+
+  let _autoCheckinRunning = false;
+  async function runAutoDailyCheckin() {
+    if (_autoCheckinRunning || document.querySelector('.pk9-ban-overlay')) return null;
+    const today = getVnDateKeyOffset(0);
+    if (!APP.user) {
+      try {
+        const guestKey = 'pk9_guest_checkin_v1';
+        const cur = JSON.parse(localStorage.getItem(guestKey) || '{}');
+        if (cur.lastDate === today) return null;
+        const yesterday = getVnDateKeyOffset(-1);
+        const nextStreak = cur.lastDate === yesterday ? (Number(cur.streak || 0) + 1) : 1;
+        const nextState = { lastDate: today, streak: nextStreak, totalDays: Number(cur.totalDays || 0) + 1 };
+        localStorage.setItem(guestKey, JSON.stringify(nextState));
+        setTimeout(() => {
+          if (!APP.user && !document.querySelector('.pk9-ban-overlay')) {
+            showAutoCheckinBanner({ guest: true, streak: nextStreak });
+          }
+        }, 550);
+      } catch {}
+      return null;
+    }
+
+    const uname = String(APP.user.username || '').trim().toLowerCase();
+    const guardKey = `pk9_auto_checkin_${uname}_${today}`;
+    try {
+      if (window.PK9_RPG_STATE?.checkin?.checked_today === true || window.PK9_RPG_STATE?.checkin?.last_date === today) {
+        localStorage.setItem(guardKey, '1');
+        return null;
+      }
+      if (localStorage.getItem(guardKey) === '1') return null;
+    } catch {}
+
+    _autoCheckinRunning = true;
+    try {
+      const resp = await fetch('/api/dashboard?action=rpg-checkin', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-csrf-token': APP.csrf || ''
+        },
+        body: '{}'
+      });
+      const data = await resp.json().catch(() => null);
+      if (resp.ok && data?.ok) {
+        try { localStorage.setItem(guardKey, '1'); } catch {}
+        if (APP.user) {
+          if (data.xp !== undefined) APP.user.xp = Number(data.xp);
+          if (data.weekly_xp !== undefined) APP.user.weekly_xp = Number(data.weekly_xp);
+          if (data.streak) APP.user.streak = Number(data.streak);
+          if (data.rpg) APP.user.rpg = data.rpg;
+        }
+        if (data.rpg) window.PK9_RPG_STATE = data.rpg;
+        if (typeof window.PK9_ON_RPG_SYNC === 'function') {
+          window.PK9_ON_RPG_SYNC(data.rpg, { xp: data.xp, weekly_xp: data.weekly_xp });
+        }
+        updateHeaderAuthUI();
+        if (APP.activeTab === 'home') renderHomeTab();
+        if (APP.activeTab === 'missions' && window.PK9_RPG?.renderTab) window.PK9_RPG.renderTab('missions');
+        refreshLeaderboard({ force: true, quiet: true });
+        setTimeout(() => showAutoCheckinBanner(data), 420);
+        return data;
+      }
+      if (data?.already || resp.status === 400 || resp.status === 409) {
+        try { localStorage.setItem(guardKey, '1'); } catch {}
+      }
+    } catch {
+    } finally {
+      _autoCheckinRunning = false;
+    }
+    return null;
+  }
+  window.PK9_RUN_AUTO_CHECKIN = runAutoDailyCheckin;
   window.PK9_REFRESH_LEADERBOARD = refreshLeaderboard;
   window.PK9_REFRESH_AUTH_AND_LEADERBOARD = fetchAuthAndLeaderboard;
   window.PK9_GET_USER = () => (APP.user ? { ...APP.user } : null);
@@ -8750,6 +8901,7 @@
           if (window.PK9_RPG?.loadMeta) {
             await window.PK9_RPG.loadMeta(APP.user?.settings?.preferred_grade || '2K9');
           }
+          runAutoDailyCheckin();
           if (APP.activeTab === 'journey' && window.PK9_RPG) window.PK9_RPG.renderTab('journey');
           if (APP.isAdmin) {
             if (APP.weakAdminPassword) {
@@ -8794,6 +8946,7 @@
           if (window.PK9_RPG?.loadMeta) {
             await window.PK9_RPG.loadMeta(APP.user?.settings?.preferred_grade || '2K9');
           }
+          runAutoDailyCheckin();
           if (APP.activeTab === 'journey' && window.PK9_RPG) window.PK9_RPG.renderTab('journey');
           } else {
             toast(data?.message || 'Không thể lưu hồ sơ.', 'error');
@@ -9537,6 +9690,7 @@
       });
     } catch {}
 
+    window.PK9_SPLASH_PROGRESS?.(48, 'Đang nạp giao diện & kho đề...');
     initMobileAndPwaHelpers();
     initSmoothMotionHelpers();
     loadLocalProgress();
@@ -9545,9 +9699,16 @@
     syncEcosystemCounters();
     updateHeaderAuthUI();
     enforceAdminDomHidden();
-    await fetchAuthAndLeaderboard();
-    syncEcosystemCounters();
-    installAdminDomGuard();
+    window.PK9_SPLASH_PROGRESS?.(72, 'Đang đồng bộ tài khoản & BXH...');
+    try {
+      await fetchAuthAndLeaderboard();
+    } finally {
+      syncEcosystemCounters();
+      installAdminDomGuard();
+      window.PK9_SPLASH_PROGRESS?.(100, 'Sẵn sàng chinh phục 9+!');
+      window.PK9_SPLASH_DONE?.();
+    }
+    runAutoDailyCheckin();
     try {
       const cachedBan = JSON.parse(localStorage.getItem('pk9_ban_notice') || 'null');
       if (!APP.user && cachedBan?.banned) renderBanOverlay(cachedBan);
@@ -9558,7 +9719,7 @@
       if (!localStorage.getItem(onbKey) && !document.querySelector('.pk9-ban-overlay')) {
         setTimeout(() => {
           openGameTutorial(APP.user ? 'member' : 'guest', 0);
-        }, 480);
+        }, 720);
       }
     } catch {}
 

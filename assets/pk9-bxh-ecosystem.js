@@ -248,7 +248,7 @@
                 </div>
               </div>
               <div>
-                <div style="background:rgba(255,255,255,0.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.22);border-radius:1.25rem;padding:1.2rem;">
+                <div style="background:rgba(15,23,42,0.52);border:1px solid rgba(255,255,255,0.22);border-radius:1.25rem;padding:1.2rem;">
                   <div style="font-size:0.76rem;font-weight:800;color:#fde047;text-transform:uppercase;margin-bottom:0.45rem;">🎁 ĐẶC QUYỀN HỆ SINH THÁI BXH MỚI</div>
                   <ul style="margin:0;padding-left:1.1rem;font-size:0.84rem;color:rgba(255,255,255,0.92);line-height:1.65;">
                     <li><b>Bảng Đấu 30 người</b> cùng Hệ & Hạng Đấu (Đồng ×0.4 → Huyền Thoại ×3.2).</li>
@@ -371,7 +371,7 @@
 
             <div>
               ${isExcludedAdmin ? `
-                <div style="background:rgba(255,255,255,0.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.22);border-radius:1.25rem;padding:1.15rem;">
+                <div style="background:rgba(15,23,42,0.52);border:1px solid rgba(255,255,255,0.22);border-radius:1.25rem;padding:1.15rem;">
                   <div style="font-size:0.75rem;font-weight:800;color:#fda4af;text-transform:uppercase;">🛡️ QUẢN TRỊ VIÊN • NGOÀI BXH</div>
                   <div style="font-size:1.1rem;font-weight:900;margin:0.25rem 0 0.45rem;">🛡️ ${esc(user.display_name)} (@${esc(user.username)})</div>
                   <p style="margin:0 0 0.75rem;font-size:0.8rem;color:rgba(255,255,255,0.9);line-height:1.5;">
@@ -382,7 +382,7 @@
                   </button>
                 </div>
               ` : `
-                <div style="background:rgba(255,255,255,0.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.22);border-radius:1.25rem;padding:1.1rem;">
+                <div style="background:rgba(15,23,42,0.52);border:1px solid rgba(255,255,255,0.22);border-radius:1.25rem;padding:1.1rem;">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.35rem;">
                     <span style="font-size:0.74rem;font-weight:800;color:#fde047;text-transform:uppercase;">🌟 VỊ THẾ TUẦN NÀY CỦA BẠN</span>
                     <span class="pk9-badge pk9-badge-verified" style="font-size:0.7rem;">
@@ -692,7 +692,7 @@
             <strong style="font-size:0.88rem;color:#d97706;">⚔️ Hòm Thư Khiêu Chiến 1v1 Đang Chờ (Hiệu lực 24h • ${duelInbox.length} lời mời)</strong>
             <span class="pk9-badge pk9-badge-hot" style="font-size:0.68rem;">Đấu Trường 1v1</span>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.45rem;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0.45rem;">
             ${duelInbox.slice(0, 4).map(inv => `
               <div style="padding:0.5rem 0.7rem;border-radius:0.7rem;background:var(--pk9-surface);border:1px solid var(--pk9-border);display:flex;justify-content:space-between;align-items:center;gap:0.45rem;flex-wrap:wrap;">
                 <div style="font-size:0.76rem;">
@@ -917,9 +917,10 @@
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-label', 'Hồ Sơ Học Viên Công Khai Học Cùng Phúc K9');
     dialog.innerHTML = `
-      ${mode === 'drawer' ? '<div class="pk9-mobile-sheet-handle" aria-hidden="true"></div>' : ''}
-      <div style="padding:2.2rem 1rem;text-align:center;color:#e2e8f0;">
-        <div style="font-weight:900;font-size:1.05rem;">🔍 Đang tải Hồ Sơ Công Khai 3D & Tủ Kính Thành Tựu...</div>
+      ${mode === 'drawer' ? '<div class="pk9-mobile-sheet-handle pk9-pi-handle" aria-hidden="true"></div>' : ''}
+      <div class="pk9-pi-loading">
+        <div class="pk9-pi-loading-spinner" aria-hidden="true"></div>
+        <div>Đang mở Hồ sơ học viên...</div>
       </div>
     `;
     modal.appendChild(dialog);
@@ -942,17 +943,17 @@
 
     // Trường hợp hồ sơ bật "Ẩn Danh BXH" và người xem truy cập qua ?card=<username> cũ
     if (apiData?.anonymous_locked) {
-      dialog.style.maxWidth = '520px';
-      dialog.style.padding = '1.8rem';
-      dialog.style.textAlign = 'center';
+      dialog.style.maxWidth = '480px';
       dialog.innerHTML = `
-        <button type="button" class="pk9-scanned-close-x" data-close-scanned-card="1" aria-label="Đóng">✕</button>
-        <div style="font-size:2.6rem;margin-bottom:0.5rem;">🛡️</div>
-        <h3 style="margin:0 0 0.5rem;font-size:1.2rem;font-weight:900;color:#fef08a;">Hồ Sơ Đang Bật Chế Độ Ẩn Danh BXH</h3>
-        <p style="margin:0 0 1.2rem;font-size:0.88rem;color:#cbd5e1;line-height:1.55;">
-          ${esc(apiData.message || 'Hồ sơ đã chuyển sang chế độ Ẩn danh — vui lòng truy cập bằng Public SBD mới.')}
-        </p>
-        <button type="button" class="pk9-btn-exam-primary" data-close-scanned-card="1">Đã hiểu • Quay lại</button>
+        <div class="pk9-pi-anon">
+          <button type="button" class="pk9-pi-icon-btn pk9-pi-anon-close" data-close-scanned-card="1" aria-label="Đóng">✕</button>
+          <div style="font-size:2.4rem;margin-bottom:0.45rem;">🛡️</div>
+          <h3 class="pk9-pi-name" style="justify-content:center;margin-bottom:0.45rem;">Hồ Sơ Đang Ẩn Danh BXH</h3>
+          <p class="pk9-pi-sub" style="margin-bottom:1.1rem;">
+            ${esc(apiData.message || 'Hồ sơ đã chuyển sang chế độ Ẩn danh — vui lòng truy cập bằng Public SBD mới.')}
+          </p>
+          <button type="button" class="pk9-btn-exam-primary" data-close-scanned-card="1">Đã hiểu • Quay lại</button>
+        </div>
       `;
       return;
     }
@@ -1006,269 +1007,270 @@
     const shortAliasUrl = `${origin}/u/${encodeURIComponent(card.sbd)}`;
     const elementsList = window.PK9_RPG?.ELEMENTS || [];
     const featuredEl = elementsList.find(e => e.z === Number(sc.featured_iupac || 8)) || { z: 8, sym: 'O', name: 'Oxi (Oxygen)' };
+    const titleLabel = (card.temp_title && Number(card.temp_title.expires_at || 0) > Date.now() && (card.temp_title.text || card.temp_title.name))
+      ? `👑 ${card.temp_title.text || card.temp_title.name}`
+      : (eq.title ? `${eq.title.icon || '✨'} ${eq.title.name}` : '⚡ Tân Binh Bứt Phá');
+    const iupacCount = Number(card.periodic_unlocked || 3);
+    const iupacPct = Math.min(100, Math.round((iupacCount / 118) * 100));
+    const compareRows = comp ? [
+      { lb: '🔥 ĐXH Tuần', meNum: Number(comp.viewer_metrics.dxh_week || 0), oppNum: Number(m8.dxh_week || 0), me: `${comp.viewer_metrics.dxh_week || 0} ĐXH`, opp: `${m8.dxh_week || 0} ĐXH` },
+      { lb: '⚡ Tổng EXP', meNum: Number(comp.viewer_metrics.xp || 0), oppNum: Number(m8.xp || 100), me: `${comp.viewer_metrics.xp || 0} EXP`, opp: `${m8.xp || 100} EXP` },
+      { lb: '🔥 Streak Thực', meNum: Number(comp.viewer_metrics.streak || 0), oppNum: Number(m8.streak || 1), me: `${comp.viewer_metrics.streak || 0} ngày`, opp: `${m8.streak || 1} ngày` },
+      { lb: '📝 Đề đã giải', meNum: Number(comp.viewer_metrics.exams_solved || 0), oppNum: Number(m8.exams_solved || 0), me: `${comp.viewer_metrics.exams_solved || 0} đề`, opp: `${m8.exams_solved || 0} đề` },
+      { lb: '🎯 Điểm TB Chuẩn', meNum: Number(comp.viewer_metrics.avg_10_std_exams || 0), oppNum: Number(m8.avg_10_std_exams || 0), me: comp.viewer_metrics.avg_10_std_exams ? `${comp.viewer_metrics.avg_10_std_exams}đ` : '—', opp: m8.avg_10_std_exams ? `${m8.avg_10_std_exams}đ` : '—' },
+      { lb: '⚔️ Thắng 1v1', meNum: Number(comp.viewer_metrics.duel_1v1_wins || 0), oppNum: Number(m8.duel_1v1_wins || 0), me: `${comp.viewer_metrics.duel_1v1_wins || 0} trận`, opp: `${m8.duel_1v1_wins || 0} trận` },
+      { lb: '⏱️ Giờ Pomodoro', meNum: Number(comp.viewer_metrics.pomodoro_hours || 0), oppNum: Number(m8.pomodoro_hours || 0), me: `${comp.viewer_metrics.pomodoro_hours || 0}h`, opp: `${m8.pomodoro_hours || 0}h` },
+      { lb: '🃏 Flashcards 3D', meNum: Number(comp.viewer_metrics.flashcards_mastered || 0), oppNum: Number(m8.flashcards_mastered || 0), me: `${comp.viewer_metrics.flashcards_mastered || 0} thẻ`, opp: `${m8.flashcards_mastered || 0} thẻ` }
+    ] : [];
 
     dialog.innerHTML = `
-        ${mode === 'drawer' ? '<div class="pk9-mobile-sheet-handle" aria-hidden="true"></div>' : ''}
-        <!-- HEADER ĐIỀU HƯỚNG -->
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.85rem;padding-bottom:0.6rem;border-bottom:1px solid rgba(148,163,184,0.25);">
-          <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-            <span class="pk9-badge pk9-badge-verified" style="font-size:0.72rem;">🪪 HỒ SƠ CÔNG KHAI • ?card=${esc(card.sbd)}</span>
-            ${card.exam_countdown?.bannerText ? `<span class="pk9-badge pk9-badge-hot" style="font-size:0.68rem;">${esc(card.exam_countdown.bannerText)}</span>` : ''}
+      <!-- COVER HEADER SÁNG ĐẸP -->
+      <div class="pk9-pi-cover ${esc(eq.cardbg?.cssClass || 'pk9-cardbg-ocean')}">
+        ${mode === 'drawer' ? '<div class="pk9-mobile-sheet-handle pk9-pi-handle" aria-hidden="true"></div>' : ''}
+        <span class="pk9-pi-cover-tag">🪪 ${esc(card.sbd)}</span>
+        <div class="pk9-pi-cover-acts">
+          ${mode === 'drawer' ? `
+            <button type="button" class="pk9-pi-pill-btn" data-expand-full-profile="1" data-profile-u="${esc(card.is_anonymous ? '' : card.username)}" data-profile-sbd="${esc(card.sbd)}" title="Mở rộng toàn khung">
+              ⤢ Mở rộng
+            </button>
+          ` : ''}
+          ${!isSelf && !isGuestViewer ? `
+            <button type="button" class="pk9-pi-icon-btn danger" data-r2-report-profile="${esc(card.sbd)}" title="Báo cáo hồ sơ vi phạm" aria-label="Báo cáo">🚩</button>
+          ` : ''}
+          <button type="button" class="pk9-pi-icon-btn" data-close-scanned-card="1" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+
+      <!-- THÂN HỒ SƠ SÁNG RÕ, GỌN GÀNG -->
+      <div class="pk9-pi-body">
+        <div class="pk9-pi-head">
+          <div class="pk9-pi-avatar-wrap" title="Trang phục: ${esc(eq.outfit?.name || 'Áo Blouse Thủ Khoa')} | Khung: ${esc(eq.frame?.name || 'Khung Đồng')}">
+            ${window.PK9_RPG_MODELS?.renderAvatarStageHtml ? window.PK9_RPG_MODELS.renderAvatarStageHtml({
+              size: 'lg',
+              outfitId: eq.outfit?.id || 'outfit-scholar',
+              frameClass: eq.frame?.cssClass || 'pk9-frame-bronze',
+              auraClass: eq.aura ? (eq.aura.cssClass || eq.aura.id) : '',
+              petId: eq.pet?.id || '',
+              petIcon: eq.pet?.icon || '',
+              petName: eq.pet?.name || '',
+              avatarImgUrl: card.avatar_url || card.avatar_data || ''
+            }) : `<div class="pk9-pi-avatar-fallback">${eq.outfit?.icon || '🧑‍🎓'}</div>`}
           </div>
-          <div style="display:flex;align-items:center;gap:0.4rem;">
-            ${mode === 'drawer' ? `
-              <button type="button" class="pk9-admin-btn-xs" data-expand-full-profile="1" data-profile-u="${esc(card.is_anonymous ? '' : card.username)}" data-profile-sbd="${esc(card.sbd)}" style="background:rgba(56,189,248,0.2);color:#bae6fd;border:1px solid rgba(56,189,248,0.45);">
-                ⤢ Mở Hồ Sơ Đầy Đủ
-              </button>
-            ` : ''}
-            ${!isSelf && !isGuestViewer ? `
-              <button type="button" class="pk9-admin-btn-xs" data-r2-report-profile="${esc(card.sbd)}" style="background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);" title="Báo cáo hồ sơ vi phạm">🚩 Báo cáo</button>
-            ` : ''}
-            <button type="button" class="pk9-scanned-close-x" data-close-scanned-card="1" aria-label="Đóng" style="position:static;">✕</button>
+          <div class="pk9-pi-identity">
+            <div class="pk9-pi-name-row">
+              <h3 class="pk9-pi-name">${esc(card.display_name)}</h3>
+              <span class="pk9-pi-tag grade">${esc(card.grade)}</span>
+              <span class="pk9-pi-tag tier">${tier.icon || '🥉'} ${esc(tier.name)}</span>
+            </div>
+            <div class="pk9-pi-sub">
+              <span>${esc(titleLabel)}</span>
+              <span>· ${divTier.icon || '🥉'} ${esc(divTier.name)}</span>
+              ${card.school ? `<span>· 🏫 ${esc(card.school)}</span>` : ''}
+            </div>
           </div>
         </div>
 
-        <!-- TẦNG 1: HERO BANNER 3D (7 NHÓM ĐỒ SIÊU THỊ 3D & KHUNG NITRO + 4 MICRO-ACTIONS) -->
-        <div style="background:linear-gradient(135deg,rgba(15,23,42,0.9),rgba(30,58,138,0.75));border:1px solid rgba(125,211,252,0.3);border-radius:1.1rem;padding:1.1rem;margin-bottom:0.9rem;">
-          <div style="display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap;">
-            <div style="text-align:center;position:relative;" title="Trang phục: ${esc(eq.outfit?.name || 'Áo Blouse Thủ Khoa')} | Khung: ${esc(eq.frame?.name || 'Khung Đồng')} | Aura: ${esc(eq.aura?.name || 'Khởi Nguyên')} | Linh thú: ${esc(eq.pet?.name || 'Chưa đeo')}">
-              ${window.PK9_RPG_MODELS?.renderAvatarStageHtml ? window.PK9_RPG_MODELS.renderAvatarStageHtml({
-                size: 'lg',
-                outfitId: eq.outfit?.id || 'outfit-scholar',
-                frameClass: eq.frame?.cssClass || 'pk9-frame-bronze',
-                auraClass: eq.aura ? (eq.aura.cssClass || eq.aura.id) : '',
-                petId: eq.pet?.id || '',
-                petIcon: eq.pet?.icon || '',
-                petName: eq.pet?.name || ''
-              }) : `<div style="font-size:3rem;">${eq.outfit?.icon || '🧑‍🎓'}</div>`}
-              ${sc.hero_badge_detail ? `
-                <div style="margin-top:0.35rem;">
-                  <span class="pk9-badge pk9-badge-hot" style="font-size:0.68rem;">${sc.hero_badge_detail.icon} ${esc(sc.hero_badge_detail.name)} ×${sc.hero_badge_detail.count}</span>
-                </div>
+        ${card.motto ? `<div class="pk9-pi-motto">“${esc(card.motto)}”</div>` : ''}
+
+        <!-- 3 CHỈ SỐ CỐT LÕI -->
+        <div class="pk9-pi-kpi-strip">
+          <div class="pk9-pi-kpi">
+            <b>🔥 ${Number(card.dxh_week || 0)}</b>
+            <span>ĐXH Tuần</span>
+          </div>
+          <div class="pk9-pi-kpi">
+            <b>⚡ ${Number(card.xp || 100)}</b>
+            <span>Tổng EXP</span>
+          </div>
+          <div class="pk9-pi-kpi">
+            <b>📅 ${Number(m8.streak || card.streak || 1)}d</b>
+            <span>Streak học thật</span>
+          </div>
+        </div>
+
+        <!-- HÀNH ĐỘNG GỌN GÀNG -->
+        <div class="pk9-pi-actions">
+          ${isGuestViewer ? `
+            <div class="pk9-pi-guest-cta">
+              <div>
+                <strong>🎁 Học cùng ${esc(card.display_name)}!</strong>
+                <span>Đăng ký miễn phí để nhận Rương Tân Binh (+100🪙, Vé x2 EXP &amp; Vé IUPAC).</span>
+              </div>
+              <button type="button" class="pk9-btn-exam-primary" data-r4-guest-referral-signup="${esc(card.sbd)}" style="padding:0.48rem 0.9rem;font-size:0.78rem;width:100%;justify-content:center;">
+                ✨ Đăng Ký &amp; Nhận Rương Tân Binh
+              </button>
+            </div>
+          ` : isSelf ? `
+            <div class="pk9-pi-act-main">
+              <button type="button" class="pk9-btn-exam-primary" data-close-scanned-card="1" data-nav-tab="idcard" style="flex:1 1 auto;justify-content:center;padding:0.48rem 0.85rem;font-size:0.79rem;">
+                🏆 Tùy chỉnh Tủ Kính &amp; Thẻ .PNG
+              </button>
+              <button type="button" class="pk9-pi-util-btn" data-copy-card-url="${esc(shareUrl)}">
+                🔗 Copy Link
+              </button>
+            </div>
+          ` : `
+            <div class="pk9-pi-act-main">
+              <button type="button" class="pk9-btn-exam-primary" data-r2-challenge-1v1="${esc(card.is_anonymous ? '' : card.username)}" ${card.privacy_summary?.allow_1v1_invites === 'none' ? 'disabled style="opacity:0.55;cursor:not-allowed;padding:0.46rem 0.8rem;font-size:0.78rem;" title="Học viên đã tắt lời mời 1v1"' : 'style="padding:0.46rem 0.8rem;font-size:0.78rem;"'}>
+                ⚔️ ${card.privacy_summary?.allow_1v1_invites === 'none' ? '1v1 Tắt' : 'Thách đấu 1v1'}
+              </button>
+              <button type="button" class="pk9-pi-cheer-btn" data-pi-toggle-cheer="1">
+                🔥 Cổ vũ (<span id="pk9-r2-cheer-count">${Number(card.cheer_score || 0)}</span>)
+              </button>
+              ${!card.is_anonymous ? `
+                <button type="button" class="pk9-pi-util-btn ${comp?.is_pinned_rival ? 'active' : ''}" data-bxh-rival-toggle="${esc(card.username)}">
+                  📌 ${comp?.is_pinned_rival ? 'Đã ghim Rival' : 'Ghim Rival'}
+                </button>
               ` : ''}
             </div>
 
-            <div style="flex:1;min-width:210px;">
-              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-                <h3 style="margin:0;font-size:1.25rem;font-weight:900;color:#ffffff;">${esc(card.display_name)}</h3>
-                <span class="pk9-badge pk9-badge-subj" style="font-size:0.72rem;">Hệ: ${esc(card.grade)}</span>
-                <span class="pk9-badge pk9-badge-hot" style="font-size:0.72rem;">🔥 Cổ vũ: <b id="pk9-r2-cheer-count">${Number(card.cheer_score || 0)}</b></span>
-              </div>
-              <div style="font-size:0.8rem;color:#cbd5e1;margin:0.25rem 0;">
-                Danh hiệu: <b style="color:#fde047;">${eq.title ? `${eq.title.icon} ${esc(eq.title.name)}` : '⚡ Tân Binh Bứt Phá'}</b>
-                ${card.temp_title && Number(card.temp_title.expires_at || 0) > Date.now() && (card.temp_title.text || card.temp_title.name)
-                  ? ` <span class="pk9-badge pk9-badge-hot" style="font-size:0.66rem;">👑 ${esc(card.temp_title.text || card.temp_title.name)} (7d)</span>`
-                  : ''}
-                • Cấp bậc: <b>${tier.icon || '🥉'} ${esc(tier.name)} (${Number(card.xp || 100)} EXP)</b>
-              </div>
-              <div style="font-size:0.8rem;color:#93c5fd;margin-bottom:0.45rem;">
-                Tuần này: <b>${Number(card.dxh_week || 0)} ĐXH Tuần</b> (${divTier.icon || '🥉'} Bảng Đấu: <b>${esc(divTier.name)}</b>)
-              </div>
-              <!-- Thẻ nhỏ ghi tên 7 nhóm đồ đang mặc -->
-              <div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-bottom:0.65rem;">
-                <span class="pk9-badge pk9-badge-code" style="font-size:0.66rem;">🧍 ${esc(eq.outfit?.name || 'Áo Blouse Thủ Khoa')}</span>
-                <span class="pk9-badge pk9-badge-code" style="font-size:0.66rem;">🖼️ ${esc(eq.frame?.name || 'Khung Tân Binh Đồng')}</span>
-                ${eq.aura && eq.aura.id !== 'aura-none' ? `<span class="pk9-badge pk9-badge-code" style="font-size:0.66rem;">✨ ${esc(eq.aura.name)}</span>` : ''}
-                ${eq.pet ? `<span class="pk9-badge pk9-badge-code" style="font-size:0.66rem;">🐾 ${esc(eq.pet.name)}</span>` : ''}
-              </div>
-
-              <!-- 4 MICRO-ACTIONS TƯƠNG TÁC HỌC TẬP (R2 MỤC 4) -->
-              ${isGuestViewer ? `
-                <div style="padding:0.6rem 0.8rem;border-radius:0.75rem;background:rgba(16,185,129,0.2);border:1px solid rgba(52,211,153,0.45);">
-                  <div style="font-size:0.79rem;font-weight:800;color:#ecfdf5;margin-bottom:0.4rem;">
-                    🎁 Vào học cùng ${esc(card.display_name)} (${esc(card.sbd)}) — Mở khóa Rương Tân Binh 9+!
-                  </div>
-                  <button type="button" class="pk9-btn-exam-primary" data-r4-guest-referral-signup="${esc(card.sbd)}" style="padding:0.42rem 0.85rem;font-size:0.78rem;">
-                    ✨ Đăng Ký Miễn Phí & Nhận Rương Tân Binh (+100🪙, 1 Vé x2 EXP, 1 Vé IUPAC)
-                  </button>
-                </div>
-              ` : isSelf ? `
-                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-                  <button type="button" class="pk9-btn-exam-primary" data-close-scanned-card="1" data-nav-tab="idcard" style="padding:0.42rem 0.85rem;font-size:0.78rem;">
-                    🏆 Tùy chỉnh Tủ Kính Thành Tựu & Xuất .PNG
-                  </button>
-                  <button type="button" class="pk9-btn-exam-ghost" data-copy-card-url="${esc(shareUrl)}" style="padding:0.42rem 0.8rem;font-size:0.76rem;color:#fff;border-color:rgba(255,255,255,0.3);">
-                    🔗 Copy Link Referral (?card=${esc(card.sbd)})
-                  </button>
-                </div>
-              ` : `
-                <div style="display:flex;flex-wrap:wrap;gap:0.42rem;align-items:center;">
-                  <button type="button" class="pk9-btn-exam-primary" data-r2-challenge-1v1="${esc(card.is_anonymous ? '' : card.username)}" ${card.privacy_summary?.allow_1v1_invites === 'none' ? 'disabled style="padding:0.4rem 0.75rem;font-size:0.75rem;opacity:0.55;cursor:not-allowed;" title="Học viên đã tắt lời mời 1v1"' : 'style="padding:0.4rem 0.75rem;font-size:0.75rem;"'}>
-                    ⚔️ ${card.privacy_summary?.allow_1v1_invites === 'none' ? '1v1 Đang tắt' : 'Thách đấu 1v1'}
-                  </button>
-                  <div style="display:inline-flex;align-items:center;gap:0.25rem;">
-                    <select id="pk9-r2-cheer-preset" class="pk9-input" style="margin:0;padding:0.34rem 0.45rem;font-size:0.72rem;max-width:165px;background:#0f172a;color:#fff;">
-                      ${cheerPresets.map((msg, idx) => `<option value="${idx}">${esc(msg)}</option>`).join('')}
-                    </select>
-                    <button type="button" class="pk9-btn-exam-primary" data-r2-send-cheer="1" data-target-u="${esc(card.is_anonymous ? '' : card.username)}" data-target-sbd="${esc(card.sbd)}" style="padding:0.4rem 0.7rem;font-size:0.75rem;background:linear-gradient(135deg,#f59e0b,#e11d48);">
-                      🔥 Cổ vũ (+1🪙)
-                    </button>
-                  </div>
-                  <button type="button" class="pk9-btn-exam-ghost" data-r2-toggle-compare="1" style="padding:0.4rem 0.7rem;font-size:0.75rem;color:#fff;border-color:rgba(255,255,255,0.35);">
-                    📊 So sánh 1-chạm
-                  </button>
-                  ${!card.is_anonymous ? `
-                    <button type="button" class="pk9-btn-exam-ghost" data-bxh-rival-toggle="${esc(card.username)}" style="padding:0.4rem 0.7rem;font-size:0.75rem;color:#fde047;border-color:rgba(253,224,71,0.45);">
-                      📌 ${comp?.is_pinned_rival ? 'Đã ghim Rival' : 'Ghim Rival'}
-                    </button>
-                    <button type="button" class="pk9-btn-exam-ghost" data-r2-block-user="${esc(card.username)}" style="padding:0.4rem 0.65rem;font-size:0.73rem;color:#fca5a5;border-color:rgba(248,113,113,0.35);">
-                      🚫 ${comp?.is_blocked ? 'Bỏ chặn' : 'Chặn'}
-                    </button>
-                  ` : ''}
-                </div>
-              `}
+            <div class="pk9-pi-cheer-drawer" id="pk9-pi-cheer-drawer">
+              <select id="pk9-r2-cheer-preset" class="pk9-input" aria-label="Chọn lời cổ vũ">
+                ${cheerPresets.map((msg, idx) => `<option value="${idx}">${esc(msg)}</option>`).join('')}
+              </select>
+              <button type="button" class="pk9-btn-exam-primary" data-r2-send-cheer="1" data-target-u="${esc(card.is_anonymous ? '' : card.username)}" data-target-sbd="${esc(card.sbd)}" style="padding:0.44rem 0.78rem;font-size:0.76rem;flex:0 0 auto;white-space:nowrap;background:linear-gradient(135deg,#f59e0b,#e11d48);">
+                Gửi 🔥 (+1🪙)
+              </button>
             </div>
+
+            <div class="pk9-pi-act-sub">
+              ${comp ? `
+                <button type="button" class="pk9-pi-mini-btn" data-r2-toggle-compare="1">📊 So sánh chỉ số</button>
+              ` : ''}
+              <button type="button" class="pk9-pi-mini-btn" data-copy-card-url="${esc(shortAliasUrl)}">🔗 Copy /u/${esc(card.sbd)}</button>
+              ${!card.is_anonymous ? `
+                <button type="button" class="pk9-pi-mini-btn danger" data-r2-block-user="${esc(card.username)}">
+                  🚫 ${comp?.is_blocked ? 'Bỏ chặn' : 'Chặn'}
+                </button>
+              ` : ''}
+            </div>
+          `}
+        </div>
+
+        <!-- 3 TAB GỌN SẠCH -->
+        <div class="pk9-pi-tabs" role="tablist">
+          <button type="button" class="pk9-pi-tab-btn active" data-pi-tab="overview" role="tab">📊 Tổng quan</button>
+          <button type="button" class="pk9-pi-tab-btn" data-pi-tab="showcase" role="tab">🏆 Thành tựu</button>
+          ${comp ? `<button type="button" class="pk9-pi-tab-btn" data-pi-tab="compare" role="tab">⚔️ So sánh</button>` : ''}
+        </div>
+
+        <!-- TAB 1: TỔNG QUAN (CHỈ SỐ & TRANG BỊ 3D) -->
+        <div class="pk9-pi-pane active" data-pi-pane="overview">
+          <div class="pk9-pi-stats-grid">
+            <div class="pk9-pi-stat-card">
+              <span>📝 Đề đã giải</span>
+              <strong>${Number(m8.exams_solved || 0)} đề <small>(Đỉnh ${Number(m8.best_exam_score || 0).toFixed(2)}đ)</small></strong>
+            </div>
+            <div class="pk9-pi-stat-card">
+              <span>🎯 Điểm TB Chuẩn</span>
+              <strong>${esc(m8.avg_10_std_label || 'Đang tích lũy')}</strong>
+            </div>
+            <div class="pk9-pi-stat-card">
+              <span>⚔️ Thắng 1v1</span>
+              <strong>${Number(m8.duel_1v1_wins || 0)} trận <small>(${Number(m8.duel_1v1_winrate || 0)}%)</small></strong>
+            </div>
+            <div class="pk9-pi-stat-card">
+              <span>⏱️ Giờ Pomodoro</span>
+              <strong>${Number(m8.pomodoro_hours || 0)} giờ</strong>
+            </div>
+            <div class="pk9-pi-stat-card">
+              <span>🃏 Flashcard thuộc</span>
+              <strong>${Number(m8.flashcards_mastered || 0)} thẻ</strong>
+            </div>
+            <div class="pk9-pi-stat-card">
+              <span>🚩 Hành trình 7 đảo</span>
+              <strong>${Number(m8.islands_cleared || 0)}/7 đảo <small>(${Number(m8.islands_stars || 0)}⭐)</small></strong>
+            </div>
+            <div class="pk9-pi-stat-card">
+              <span>🔥 Kỷ lục Streak</span>
+              <strong>${Number(m8.max_streak || card.max_streak || 1)} ngày</strong>
+            </div>
+            <div class="pk9-pi-stat-card">
+              <span>⚗️ Nguyên tố IUPAC</span>
+              <strong>${iupacCount} / 118 ô</strong>
+            </div>
+          </div>
+
+          <div class="pk9-pi-section-lbl">✨ Trang bị &amp; Phong cách 3D</div>
+          <div class="pk9-pi-gear-row">
+            <span class="pk9-pi-gear-chip">🧍 ${esc(eq.outfit?.name || 'Áo Blouse Thủ Khoa')}</span>
+            <span class="pk9-pi-gear-chip">🖼️ ${esc(eq.frame?.name || 'Khung Tân Binh Đồng')}</span>
+            ${eq.aura && eq.aura.id !== 'aura-none' ? `<span class="pk9-pi-gear-chip">✨ ${esc(eq.aura.name)}</span>` : ''}
+            ${eq.pet ? `<span class="pk9-pi-gear-chip">🐾 ${esc(eq.pet.name)}</span>` : ''}
           </div>
         </div>
 
-        <!-- KHUNG SO SÁNH 1-CHẠM (R2 MICRO-ACTION #3) -->
-        ${comp ? `
-          <div id="pk9-r2-compare-panel" style="display:none;background:rgba(15,23,42,0.88);border:1px solid rgba(56,189,248,0.45);border-radius:1rem;padding:0.95rem;margin-bottom:0.9rem;">
-            <div style="font-weight:900;font-size:0.88rem;color:#38bdf8;margin-bottom:0.4rem;">
-              📊 Đối Chiếu Song Song 8 Chỉ Số Học Thật: Bạn (${esc(comp.viewer_name)}) vs ${esc(card.display_name)}
-            </div>
-            <div style="font-size:0.78rem;color:#fde047;font-weight:700;margin-bottom:0.65rem;padding:0.45rem 0.7rem;border-radius:0.65rem;background:rgba(245,158,11,0.16);">
-              💡 ${esc(comp.actionable_nudge)}
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0.45rem;font-size:0.75rem;">
-              ${[
-                { lb: '🔥 ĐXH Tuần', me: `${comp.viewer_metrics.dxh_week} ĐXH`, opp: `${m8.dxh_week || 0} ĐXH` },
-                { lb: '⚡ Tổng EXP', me: `${comp.viewer_metrics.xp} EXP`, opp: `${m8.xp || 100} EXP` },
-                { lb: '🔥 Streak Thực', me: `${comp.viewer_metrics.streak} ngày`, opp: `${m8.streak || 1} ngày` },
-                { lb: '📝 Số đề đã giải', me: `${comp.viewer_metrics.exams_solved} đề`, opp: `${m8.exams_solved || 0} đề` },
-                { lb: '🎯 Điểm TB GDPT 2018', me: comp.viewer_metrics.avg_10_std_exams ? `${comp.viewer_metrics.avg_10_std_exams}đ` : 'Đang tích lũy', opp: m8.avg_10_std_exams ? `${m8.avg_10_std_exams}đ` : 'Đang tích lũy' },
-                { lb: '⚔️ Thắng 1v1', me: `${comp.viewer_metrics.duel_1v1_wins} trận`, opp: `${m8.duel_1v1_wins || 0} trận` },
-                { lb: '⏱️ Giờ Pomodoro 9+', me: `${comp.viewer_metrics.pomodoro_hours}h`, opp: `${m8.pomodoro_hours || 0}h` },
-                { lb: '🃏 Flashcards 3D', me: `${comp.viewer_metrics.flashcards_mastered} thẻ`, opp: `${m8.flashcards_mastered || 0} thẻ` }
-              ].map(item => `
-                <div style="padding:0.45rem 0.6rem;border-radius:0.6rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
-                  <div style="color:#94a3b8;font-weight:700;">${item.lb}</div>
-                  <div style="display:flex;justify-content:space-between;margin-top:0.2rem;color:#fff;">
-                    <span>Bạn: <b>${esc(item.me)}</b></span>
-                    <span style="color:#7dd3fc;">Đối thủ: <b>${esc(item.opp)}</b></span>
-                  </div>
+        <!-- TAB 2: THÀNH TỰU & IUPAC -->
+        <div class="pk9-pi-pane" data-pi-pane="showcase">
+          <div class="pk9-pi-section-lbl">🏅 Tủ Kính Huy Hiệu (${Number(sc.unlocked_slots || 2)} ô mở${sc.borrowed_slot_3 ? ' • Ô 3 mượn tạm' : ''})</div>
+          <div class="pk9-pi-badges-wrap">
+            ${sc.hero_badge_detail ? `
+              <div class="pk9-pi-badge-item hero">
+                ★ ${sc.hero_badge_detail.icon} <b>${esc(sc.hero_badge_detail.name)}</b> <span>×${sc.hero_badge_detail.count}</span>
+              </div>
+            ` : ''}
+            ${(sc.showcase_badges_details || []).map(bd => `
+              <div class="pk9-pi-badge-item">
+                ${bd.icon} <b>${esc(bd.name)}</b> <span>×${bd.count}</span>
+              </div>
+            `).join('')}
+            ${(!sc.hero_badge_detail && !(sc.showcase_badges_details || []).length) ? `
+              <div class="pk9-pi-empty-note">Học viên chưa ghim huy hiệu lên Tủ Kính Thành Tựu.</div>
+            ` : ''}
+          </div>
+
+          ${(sc.milestone_cards || []).length ? `
+            <div class="pk9-pi-section-lbl" style="margin-top:0.85rem;">📌 Cột Mốc Kỷ Lục Đã Xác Thực</div>
+            <div class="pk9-pi-milestones-grid">
+              ${(sc.milestone_cards || []).slice(0, 3).map(mc => `
+                <div class="pk9-pi-milestone-card">
+                  <span>${mc.icon || '🎯'} ${esc(mc.label)}</span>
+                  <strong>${esc(mc.valueText)}</strong>
+                  <small>${esc(mc.sub || '')} ${mc.dateLabel ? `• ${esc(mc.dateLabel)}` : ''}</small>
                 </div>
               `).join('')}
             </div>
-          </div>
-        ` : ''}
+          ` : ''}
 
-        <!-- TẦNG 2: THẺ HỌC VIÊN ĐIỆN TỬ CHÍNH THỨC • STUDENT ID TƯƠNG TÁC -->
-        <div class="pk9-student-idcard pk9-scanned-idcard-pass ${esc(eq.cardbg?.cssClass || 'pk9-cardbg-ocean')}" style="margin-bottom:0.9rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;">
-            <div>
-              <div style="font-size:0.68rem;font-weight:900;color:#fef08a;letter-spacing:0.05em;">TẦNG 2 • THẺ HỌC VIÊN ĐIỆN TỬ CHÍNH THỨC • STUDENT ID</div>
-              <div style="font-size:0.84rem;margin-top:0.2rem;">
-                • <b>SBD:</b> <span style="color:#fef08a;font-weight:900;">${esc(card.sbd)}</span>
-                • <b>Đơn vị:</b> ${esc(card.school)}
+          <div class="pk9-pi-iupac-box">
+            <div class="pk9-pi-iupac-head">
+              <div>
+                <strong>⚗️ Sưu tầm 118 Nguyên tố IUPAC</strong>
+                <small>Tâm điểm: <b>${featuredEl.z} - ${esc(featuredEl.sym)}</b> (${esc(featuredEl.name.split(' ')[0])})</small>
               </div>
-              ${card.motto ? `<div style="font-size:0.82rem;font-style:italic;color:#bae6fd;margin-top:0.25rem;">🎯 Mục tiêu: “${esc(card.motto)}”</div>` : ''}
-            </div>
-            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-              <button type="button" class="pk9-admin-btn-xs" data-r2-toggle-iupac-grid="1" style="background:rgba(16,185,129,0.28);color:#ecfdf5;border:1px solid rgba(110,231,183,0.55);padding:0.42rem 0.75rem;">
-                ⚗️ IUPAC đã mở: <b>${Number(card.periodic_unlocked || 3)} / 118 Nguyên tố</b> (Bấm xem lưới)
-              </button>
-              <button type="button" class="pk9-admin-btn-xs" data-copy-card-url="${esc(shortAliasUrl)}" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.3);">
-                🔗 Copy /u/${esc(card.sbd)}
+              <button type="button" class="pk9-pi-mini-btn" data-r2-toggle-iupac-grid="1">
+                Xem 118 ô (${iupacCount}/118)
               </button>
             </div>
-          </div>
-
-          <!-- POPUP LƯỚI THU NHỎ 118 Ô IUPAC -->
-          <div id="pk9-r2-iupac-mini-popup" style="display:none;margin-top:0.75rem;padding:0.75rem;border-radius:0.8rem;background:rgba(15,23,42,0.88);border:1px solid rgba(56,189,248,0.4);">
-            <div style="font-size:0.76rem;font-weight:800;color:#7dd3fc;margin-bottom:0.45rem;">
-              ⚗️ Bộ Sưu Tập Bảng Tuần Hoàn 118 Ô IUPAC của ${esc(card.display_name)} (${Number(card.periodic_unlocked || 3)}/118 ô đã mở):
+            <div class="pk9-pi-iupac-track" aria-hidden="true">
+              <div style="width:${iupacPct}%"></div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.22rem;max-height:150px;overflow-y:auto;">
+            <div id="pk9-r2-iupac-mini-popup" class="pk9-pi-iupac-grid" style="display:none;">
               ${Array.from({ length: 118 }, (_, i) => i + 1).map(z => {
                 const isOpen = (card.periodic_unlocked_list || [1, 6, 8]).includes(z);
                 const elObj = elementsList.find(e => e.z === z);
-                return `<span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:26px;border-radius:4px;font-size:0.68rem;font-weight:800;background:${isOpen ? 'rgba(16,185,129,0.28)' : 'rgba(255,255,255,0.06)'};color:${isOpen ? '#6ee7b7' : '#64748b'};border:1px solid ${isOpen ? 'rgba(52,211,153,0.5)' : 'rgba(255,255,255,0.08)'};" title="Z=${z}: ${esc(elObj?.name || '')}">${z}${elObj ? elObj.sym : ''}</span>`;
+                return `<span class="pk9-pi-el ${isOpen ? 'open' : ''}" title="Z=${z}: ${esc(elObj?.name || '')}">${z}${elObj ? elObj.sym : ''}</span>`;
               }).join('')}
             </div>
           </div>
         </div>
 
-        <!-- TẦNG 3: TỦ KÍNH THÀNH TỰU TỰ CHỌN (R3 — 5 VÙNG) -->
-        <div class="pk9-r3-showcase-panel frame-${esc(sc.showcase_frame || 'default')}" style="background:rgba(15,23,42,0.82);border:2px solid ${sc.showcase_frame === 'legend_gold' ? '#f59e0b' : sc.showcase_frame === 'nebula' ? '#a855f7' : sc.showcase_frame === 'crystal' ? '#38bdf8' : 'rgba(148,163,184,0.28)'};border-radius:1.05rem;padding:1rem;margin-bottom:0.9rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
-            <strong style="font-size:0.86rem;color:#fde047;">
-              🏆 TẦNG 3 • TỦ KÍNH THÀNH TỰU TỰ CHỌN (${Number(sc.unlocked_slots || 2)} Ô Showcase Mở Theo Rank${sc.borrowed_slot_3 ? ' • ⚡ Mượn Tạm Ô 3' : ''})
-            </strong>
-            <span class="pk9-badge pk9-badge-subj" style="font-size:0.7rem;">
-              ★ IUPAC Tâm Điểm: <b>${featuredEl.z} - ${esc(featuredEl.sym)} (${esc(featuredEl.name.split(' ')[0])})</b>
-            </span>
-          </div>
-
-          <!-- HÀNG SHOWCASE BADGES (1 HERO + 2..6 SHOWCASE) -->
-          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.75rem;">
-            ${sc.hero_badge_detail ? `
-              <div style="padding:0.45rem 0.75rem;border-radius:0.75rem;background:linear-gradient(135deg,rgba(245,158,11,0.25),rgba(225,29,72,0.25));border:1.5px solid #fbbf24;font-size:0.76rem;font-weight:800;color:#fef08a;">
-                ★ HERO: ${sc.hero_badge_detail.icon} ${esc(sc.hero_badge_detail.name)} ×${sc.hero_badge_detail.count} (${esc(sc.hero_badge_detail.tierName)})
-              </div>
-            ` : ''}
-            ${(sc.showcase_badges_details || []).map((bd, idx) => `
-              <div style="padding:0.42rem 0.68rem;border-radius:0.7rem;background:rgba(255,255,255,0.08);border:1px solid ${idx === 2 && sc.borrowed_slot_3 ? '#38bdf8' : 'rgba(255,255,255,0.2)'};font-size:0.74rem;color:#e2e8f0;">
-                ${bd.icon} <b>${esc(bd.name)}</b> <span style="color:#fde047;">×${bd.count}</span> <span style="opacity:0.75;">(${esc(bd.tierIcon)})</span>
-              </div>
-            `).join('')}
-          </div>
-
-          <!-- 3 THẺ CỘT MỐC GHIM (PINNED HIGH-WATER SNAPSHOTS) -->
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:0.55rem;">
-            ${(sc.milestone_cards || []).slice(0, 3).map(mc => `
-              <div style="padding:0.65rem 0.8rem;border-radius:0.8rem;background:rgba(30,41,59,0.85);border:1px solid rgba(56,189,248,0.3);">
-                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;color:#7dd3fc;">
-                  <span>${mc.icon || '🎯'} ${esc(mc.label)}</span>
-                  <span style="color:#34d399;font-weight:800;">✔ Xác thực</span>
+        <!-- TAB 3: SO SÁNH 1-CHẠM -->
+        ${comp ? `
+          <div class="pk9-pi-pane" data-pi-pane="compare">
+            <div class="pk9-pi-nudge">💡 ${esc(comp.actionable_nudge)}</div>
+            <div class="pk9-pi-compare-list">
+              ${compareRows.map(item => `
+                <div class="pk9-pi-compare-row">
+                  <span class="lbl">${item.lb}</span>
+                  <span class="me ${item.meNum > item.oppNum ? 'win' : ''}">Bạn: <b>${esc(item.me)}</b></span>
+                  <span class="opp ${item.oppNum > item.meNum ? 'win' : ''}">Đối thủ: <b>${esc(item.opp)}</b></span>
                 </div>
-                <div style="font-size:1.1rem;font-weight:900;color:#ffffff;margin:0.2rem 0;">${esc(mc.valueText)}</div>
-                <div style="font-size:0.68rem;color:#94a3b8;">${esc(mc.sub || '')} ${mc.dateLabel ? `• ${esc(mc.dateLabel)}` : ''}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- TẦNG 4: BẢNG 8 CHỈ SỐ HỌC TẬP XÁC THỰC (✔ ĐÃ QUA BỘ LỌC HỌC THẬT) -->
-        <div style="background:rgba(15,23,42,0.75);border:1px solid rgba(148,163,184,0.25);border-radius:1rem;padding:0.95rem;">
-          <div style="font-size:0.82rem;font-weight:900;color:#34d399;margin-bottom:0.55rem;">
-            ✔ TẦNG 4 • BẢNG 8 CHỈ SỐ HỌC TẬP XÁC THỰC (ĐÃ QUA QUALITY GATE HỌC THẬT)
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0.5rem;font-size:0.77rem;">
-            <div class="pk9-scanned-stat-box">
-              <span>1. 🔥 STREAK HỌC THẬT</span>
-              <strong>${Number(m8.streak || 1)} ngày (Kỷ lục: ${Number(m8.max_streak || 1)}d)</strong>
-            </div>
-            <div class="pk9-scanned-stat-box">
-              <span>2. ⚡ EXP & ĐXH TUẦN</span>
-              <strong>${Number(m8.xp || 100)} EXP • Tuần: ${Number(m8.dxh_week || 0)} ĐXH</strong>
-            </div>
-            <div class="pk9-scanned-stat-box">
-              <span>3. 📝 SỐ ĐỀ ĐÃ GIẢI</span>
-              <strong>${Number(m8.exams_solved || 0)} đề (Đỉnh ${Number(m8.best_exam_score || 0).toFixed(2)}đ)</strong>
-            </div>
-            <div class="pk9-scanned-stat-box">
-              <span>4. 🎯 ĐIỂM TB GDPT 2018</span>
-              <strong>${esc(m8.avg_10_std_label || 'Đang tích lũy')}</strong>
-            </div>
-            <div class="pk9-scanned-stat-box">
-              <span>5. ⚔️ THẮNG ĐẤU TRƯỜNG 1V1</span>
-              <strong>${Number(m8.duel_1v1_wins || 0)} trận (${Number(m8.duel_1v1_winrate || 0)}%)</strong>
-            </div>
-            <div class="pk9-scanned-stat-box">
-              <span>6. ⏱️ GIỜ POMODORO 9+</span>
-              <strong>${Number(m8.pomodoro_hours || 0)} giờ xác thực</strong>
-            </div>
-            <div class="pk9-scanned-stat-box">
-              <span>7. 🃏 FLASHCARDS 3D THUỘC</span>
-              <strong>${Number(m8.flashcards_mastered || 0)} thẻ (Micro-Check)</strong>
-            </div>
-            <div class="pk9-scanned-stat-box">
-              <span>8. 🚩 VƯỢT ĐẢO & CỜ VÙNG</span>
-              <strong>${Number(m8.islands_cleared || 0)}/7 đảo (${Number(m8.islands_stars || 0)}⭐ • ${Number(m8.island_flags_total || 0)}🚩)</strong>
+              `).join('')}
             </div>
           </div>
-        </div>
+        ` : ''}
+      </div>
     `;
   }
 
@@ -1369,7 +1371,7 @@
             </form>
 
             <!-- NÚT XUẤT ẢNH .PNG THẾ HỆ MỚI (9:16 TIKTOK/STORY & 16:9 ZALO/FB) -->
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:0.45rem;margin-top:0.75rem;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:0.45rem;margin-top:0.75rem;">
               <button type="button" class="pk9-btn-exam-primary" data-r3-export-png="9:16" style="padding:0.5rem 0.75rem;font-size:0.78rem;">
                 📱 Xuất Thẻ .PNG Dọc (9:16 Story/TikTok)
               </button>
@@ -1566,7 +1568,7 @@
             <!-- VÙNG 5: COMBO NỀN THẺ QR, KHUNG VIỀN TỦ KÍNH & LINH VẬT (ĐỒNG BỘ SIÊU THỊ 3D) -->
             <div style="margin-bottom:0.75rem;padding:0.6rem 0.75rem;border-radius:0.75rem;background:var(--pk9-surface-2);border:1px solid var(--pk9-border);">
               <div style="font-size:0.75rem;font-weight:800;margin-bottom:0.4rem;">5. 🎨 Vùng 5 — Combo Nền Thẻ QR & Khung Viền Tủ Kính R3 (Đồng bộ Siêu Thị 3D):</div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0.45rem;font-size:0.73rem;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:0.45rem;font-size:0.73rem;">
                 <label style="display:flex;flex-direction:column;gap:0.2rem;">
                   <span>Nền Thẻ QR (Đã sở hữu):</span>
                   <select id="pk9-r3-cardbg-select" class="pk9-input" style="margin:0;padding:0.32rem;font-size:0.72rem;">
@@ -1599,7 +1601,7 @@
             <!-- CÀI ĐẶT QUYỀN RIÊNG TƯ & AN TOÀN HỌC ĐƯỜNG (SAFE-BY-DEFAULT R2) -->
             <div style="padding-top:0.7rem;border-top:1px dashed var(--pk9-border);">
               <div style="font-size:0.78rem;font-weight:900;margin-bottom:0.45rem;">🛡️ Cài Đặt Quyền Riêng Tư & An Toàn Học Đường (Safe-by-Default R2):</div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.45rem;font-size:0.74rem;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0.45rem;font-size:0.74rem;">
                 <label style="display:flex;flex-direction:column;gap:0.2rem;">
                   <span>Hiển thị Trường / Địa phương:</span>
                   <select id="pk9-r2-priv-school" class="pk9-input" style="margin:0;padding:0.32rem;font-size:0.73rem;">
@@ -2513,7 +2515,7 @@
                   <span class="pk9-badge pk9-badge-subj" style="font-size:0.68rem;margin-right:0.35rem;">Câu ${qIdx + 1} • ${esc(q.subject)}</span>
                   ${esc(q.prompt)}
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0.4rem;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0.4rem;">
                   ${q.options.map(opt => `
                     <button type="button" class="pk9-btn-exam-ghost ${picked === opt.k ? 'active' : ''}" data-r4-ai-pick="${esc(q.id)}:${esc(opt.k)}" style="justify-content:flex-start;text-align:left;padding:0.42rem 0.65rem;font-size:0.76rem;border-color:${picked === opt.k ? 'var(--pk9-primary)' : 'var(--pk9-border)'};background:${picked === opt.k ? 'rgba(37,99,235,0.14)' : 'var(--pk9-surface)'};">
                       ${esc(opt.t)}
@@ -2693,8 +2695,36 @@
         return;
       }
 
-      // 4. Micro-Actions R2: Cổ vũ Ngọn Lửa, So sánh 1-chạm, Ghim Rival, Thách đấu 1v1, Chặn, Báo cáo
+      // 4. Micro-Actions R2: Chuyển Tab Hồ Sơ, Khay Cổ Vũ, So sánh 1-chạm, IUPAC, Ghim Rival
+      const piTabBtn = e.target.closest('[data-pi-tab]');
+      if (piTabBtn) {
+        const modal = document.getElementById('pk9-scanned-card-modal');
+        const target = piTabBtn.getAttribute('data-pi-tab');
+        if (modal && target) {
+          modal.querySelectorAll('.pk9-pi-tab-btn').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-pi-tab') === target);
+          });
+          modal.querySelectorAll('.pk9-pi-pane').forEach(p => {
+            p.classList.toggle('active', p.getAttribute('data-pi-pane') === target);
+          });
+        }
+        return;
+      }
+
+      if (e.target.closest('[data-pi-toggle-cheer]')) {
+        const drawer = document.getElementById('pk9-pi-cheer-drawer');
+        if (drawer) drawer.classList.toggle('open');
+        return;
+      }
+
       if (e.target.closest('[data-r2-toggle-compare]')) {
+        const modal = document.getElementById('pk9-scanned-card-modal');
+        const compareTabBtn = modal?.querySelector('[data-pi-tab="compare"]');
+        if (compareTabBtn) {
+          compareTabBtn.click();
+          compareTabBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
         const panel = document.getElementById('pk9-r2-compare-panel');
         if (panel) panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
         return;
@@ -2702,7 +2732,7 @@
 
       if (e.target.closest('[data-r2-toggle-iupac-grid]')) {
         const popup = document.getElementById('pk9-r2-iupac-mini-popup');
-        if (popup) popup.style.display = popup.style.display === 'none' ? 'block' : 'none';
+        if (popup) popup.style.display = popup.style.display === 'none' ? 'grid' : 'none';
         return;
       }
 
