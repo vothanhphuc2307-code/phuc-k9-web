@@ -66,9 +66,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/style.css?v=76" />
-  <link rel="stylesheet" href="/assets/exam-center.css?v=76" />
-  <link rel="stylesheet" href="/assets/pk9-rpg-3d.css?v=76" />
+  <link rel="stylesheet" href="/style.css?v=80" />
+  <link rel="stylesheet" href="/assets/exam-center.css?v=80" />
+  <link rel="stylesheet" href="/assets/pk9-rpg-3d.css?v=80" />
 
   <!-- Critical Inline GPU Splash Screen (0ms render, transform + opacity only) -->
   <style id="pk9-splash-critical">
@@ -82,9 +82,8 @@
       justify-content: center;
       padding: 1.5rem;
       background:
-        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.24), transparent 46%),
-        radial-gradient(circle at 82% 78%, rgba(212, 175, 55, 0.18), transparent 48%),
-        #070d1a;
+        linear-gradient(155deg, rgba(7, 13, 26, 0.72) 0%, rgba(15, 23, 42, 0.84) 100%),
+        url('/assets/wallpapers/wp-aurora-dark.webp') center/cover no-repeat #070d1a;
       color: #f8fafc;
       overflow: hidden;
       font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
@@ -449,6 +448,14 @@
           <span class="pk9-nav-pill">24/7</span>
         </button>
 
+        <button type="button" class="pk9-nav-item" data-nav-tab="music">
+          <span class="pk9-nav-item-left">
+            <span class="pk9-nav-icon">🎧</span>
+            <span>Music Studio 4K</span>
+          </span>
+          <span class="pk9-nav-pill pk9-pill-hot">HOT</span>
+        </button>
+
         <button type="button" class="pk9-nav-group-toggle" data-toggle-rpg-group="1" aria-expanded="false">
           <span>🎮 Giải Trí &amp; Thưởng RPG</span>
           <span class="pk9-nav-group-arrow">▸</span>
@@ -561,6 +568,11 @@
           <button type="button" class="pk9-xp-chip pk9-hide-mob-768" id="pk9-top-xp-chip" data-nav-tab="leaderboard" title="Tài khoản Khách chưa mở khóa BXH — Đăng ký hoặc đăng nhập để đua Top">
             🔒 <span class="hide-xs">Khách • </span><b>BXH<span class="pk9-hide-mob-430"> Khóa</span></b>
           </button>
+          <button type="button" class="pk9-xp-chip pk9-top-music-btn" id="pk9-top-music-btn" data-nav-tab="music" title="Mở Phúc K9 Music Studio — Nhạc Việt Hot, Funk, Lofi &amp; Hình Nền 4K" aria-label="Mở Music Studio &amp; hình nền 4K">
+            <span class="pk9-top-music-ico">🎧</span>
+            <span class="pk9-top-music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="pk9-top-music-lbl">Nhạc</span>
+          </button>
           <button type="button" class="pk9-icon-btn pk9-guide-icon-btn" id="pk9-top-guide-btn" data-open-onboarding="auto" title="Hướng Dẫn Tân Thủ Kiểu Game" aria-label="Mở hướng dẫn tân thủ kiểu game">
             🎮
           </button>
@@ -593,6 +605,7 @@
         <section id="tab-shop" class="pk9-tab-pane"></section>
         <section id="tab-periodic" class="pk9-tab-pane"></section>
         <section id="tab-idcard" class="pk9-tab-pane"></section>
+        <section id="tab-music" class="pk9-tab-pane"></section>
         <section id="tab-admin" class="pk9-tab-pane"></section>
       </main>
     </div>
@@ -712,6 +725,11 @@
           <span class="pk9-mob-hub-label">Cộng Đồng K9</span>
           <span class="pk9-mob-hub-sub">Chia sẻ tài liệu</span>
         </button>
+        <button type="button" class="pk9-mob-hub-tile" data-nav-tab="music" data-close-mob-hub="1">
+          <span class="pk9-mob-hub-icon">🎧</span>
+          <span class="pk9-mob-hub-label">Music Studio 4K</span>
+          <span class="pk9-mob-hub-sub">V-Pop • Funk • Lofi • Loop</span>
+        </button>
         <button type="button" class="pk9-mob-hub-tile" data-open-feedback="1" data-close-mob-hub="1">
           <span class="pk9-mob-hub-icon">💬</span>
           <span class="pk9-mob-hub-label">Góp Ý &amp; Liên Hệ</span>
@@ -789,15 +807,16 @@
 
   <!-- Core Scripts -->
   <script src="/assets/pk9-curriculum.js"></script>
-  <script src="/assets/pk9-exam-bank.js?v=76"></script>
+  <script src="/assets/pk9-exam-bank.js?v=80"></script>
   <script src="/assets/pk9-2k9-manifest.js"></script>
   <script src="/assets/pk9-2k8-curated.js"></script>
   <script src="/assets/pk9-2k8-dgnl.js"></script>
-  <script src="/assets/pk9-exam-tools.js?v=76"></script>
-  <script src="/assets/exam-center.js?v=76"></script>
-  <script src="/assets/pk9-rpg-models.js?v=76"></script>
-  <script src="/assets/pk9-rpg.js?v=76"></script>
-  <script src="/assets/pk9-app.js?v=76"></script>
-  <script src="/assets/pk9-bxh-ecosystem.js?v=76"></script>
+  <script src="/assets/pk9-exam-tools.js?v=80"></script>
+  <script src="/assets/exam-center.js?v=80"></script>
+  <script src="/assets/pk9-rpg-models.js?v=80"></script>
+  <script src="/assets/pk9-rpg.js?v=80"></script>
+  <script src="/assets/pk9-app.js?v=80"></script>
+  <script src="/assets/pk9-bxh-ecosystem.js?v=80"></script>
+  <script src="/assets/pk9-ambience.js?v=80"></script>
 </body>
 </html>
