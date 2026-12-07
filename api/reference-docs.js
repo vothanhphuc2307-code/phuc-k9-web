@@ -67,12 +67,177 @@ function normalizePdfUrl(raw) {
   return '';
 }
 
+const MUSIC_SEARCH_CACHE = new Map();
+const MUSIC_CACHE_TTL_MS = 10 * 60 * 1000;
+
+function extractYtInitialData(html) {
+  const markers = ['var ytInitialData = ', 'window["ytInitialData"] = ', 'ytInitialData = '];
+  for (const marker of markers) {
+    const start = html.indexOf(marker);
+    if (start === -1) continue;
+    const from = start + marker.length;
+    const end = html.indexOf(';</script>', from);
+    if (end === -1) continue;
+    try {
+      return JSON.parse(html.slice(from, end));
+    } catch (_) {}
+  }
+  return null;
+}
+
+function collectVideoRenderers(node, out = []) {
+  if (!node || typeof node !== 'object') return out;
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      collectVideoRenderers(item, out);
+      if (out.length >= 24) break;
+    }
+    return out;
+  }
+  if (node.videoRenderer && node.videoRenderer.videoId) {
+    out.push(node.videoRenderer);
+    if (out.length >= 24) return out;
+  }
+  for (const key of Object.keys(node)) {
+    collectVideoRenderers(node[key], out);
+    if (out.length >= 24) break;
+  }
+  return out;
+}
+
+function ytText(runsObj) {
+  if (!runsObj) return '';
+  if (typeof runsObj.simpleText === 'string') return runsObj.simpleText;
+  if (Array.isArray(runsObj.runs)) return runsObj.runs.map((r) => r.text || '').join('');
+  return '';
+}
+
+async function checkYtEmbeddable(videoId) {
+  try {
+    const r = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&format=json`, {
+      headers: { accept: 'application/json' },
+    });
+    return r.ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function searchYouTubeMusic(query) {
+  const cleanQ = String(query || '').trim().slice(0, 80);
+  if (!cleanQ) return [];
+  const cacheKey = cleanQ.toLowerCase();
+  const cached = MUSIC_SEARCH_CACHE.get(cacheKey);
+  if (cached && Date.now() - cached.ts < MUSIC_CACHE_TTL_MS) {
+    return cached.items;
+  }
+
+  let items = [];
+  try {
+    const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanQ + ' music')}&hl=vi&gl=VN`;
+    const ytRes = await fetch(searchUrl, {
+      headers: {
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        'accept-language': 'vi-VN,vi;q=0.9,en;q=0.8',
+      },
+    });
+    if (ytRes.ok) {
+      const html = await ytRes.text();
+      const data = extractYtInitialData(html);
+      const renderers = collectVideoRenderers(data);
+      const seen = new Set();
+      const candidates = [];
+      for (const vr of renderers) {
+        const id = vr.videoId;
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        const title = ytText(vr.title);
+        const artist = ytText(vr.ownerText || vr.longBylineText || vr.shortBylineText) || 'YouTube Music';
+        const duration = ytText(vr.lengthText) || 'LIVE';
+        if (!title) continue;
+        candidates.push({
+          id: `yt-${id}`,
+          title,
+          artist: artist.replace(/\s*-\s*Topic$/i, '').trim(),
+          cat: 'search',
+          type: 'yt',
+          ytId: id,
+          duration,
+          thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+          tag: 'YouTube',
+        });
+        if (candidates.length >= 16) break;
+      }
+
+      if (candidates.length) {
+        const checks = await Promise.all(candidates.map((c) => checkYtEmbeddable(c.ytId)));
+        items = candidates.filter((_, idx) => checks[idx]).slice(0, 12);
+      }
+    }
+  } catch (_) {}
+
+  if (!items.length) {
+    try {
+      const archUrl = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(cleanQ)}+AND+mediatype:audio&fl[]=identifier,title,creator&rows=8&page=1&output=json`;
+      const archRes = await fetch(archUrl, { headers: { accept: 'application/json' } });
+      if (archRes.ok) {
+        const json = await archRes.json();
+        const docs = (json && json.response && json.response.docs) || [];
+        const resolved = await Promise.all(
+          docs.slice(0, 6).map(async (d) => {
+            try {
+              const metaRes = await fetch(`https://archive.org/metadata/${encodeURIComponent(d.identifier)}/files`, {
+                headers: { accept: 'application/json' },
+              });
+              if (!metaRes.ok) return null;
+              const meta = await metaRes.json();
+              const mp3 = (meta.result || []).find((f) => /\.mp3$/i.test(f.name || ''));
+              if (!mp3) return null;
+              return {
+                id: `arch-${d.identifier}`,
+                title: d.title || d.identifier,
+                artist: Array.isArray(d.creator) ? d.creator[0] : (d.creator || 'Archive Audio'),
+                cat: 'search',
+                type: 'mp3',
+                src: `https://archive.org/download/${encodeURIComponent(d.identifier)}/${encodeURIComponent(mp3.name)}`,
+                duration: mp3.length || 'Audio',
+                tag: 'Archive MP3',
+              };
+            } catch (_) {
+              return null;
+            }
+          })
+        );
+        items = resolved.filter(Boolean);
+      }
+    } catch (_) {}
+  }
+
+  MUSIC_SEARCH_CACHE.set(cacheKey, { ts: Date.now(), items });
+  if (MUSIC_SEARCH_CACHE.size > 80) {
+    const oldestKey = MUSIC_SEARCH_CACHE.keys().next().value;
+    if (oldestKey) MUSIC_SEARCH_CACHE.delete(oldestKey);
+  }
+  return items;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
     res.statusCode = 405;
     return res.end(JSON.stringify({ ok: false, message: 'GET only' }));
   }
   try {
+    const parsedUrl = new URL(req.url || '/', 'http://localhost');
+    const action = (req.query && req.query.action) || parsedUrl.searchParams.get('action') || '';
+    if (action === 'music-search') {
+      const q = (req.query && req.query.q) || parsedUrl.searchParams.get('q') || '';
+      const items = await searchYouTubeMusic(q);
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=300');
+      return res.end(JSON.stringify({ ok: true, query: q, items }));
+    }
+
     const response = await fetch(FEED_URL, { headers: { accept: 'application/atom+xml,text/xml;q=0.9,*/*;q=0.8' } });
     if (!response.ok) throw new Error(`Nguồn tài liệu trả HTTP ${response.status}`);
     const xml = await response.text();

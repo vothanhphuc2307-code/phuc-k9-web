@@ -426,9 +426,9 @@
         ${!isExcludedAdmin ? renderWeeklySettlementAndRevivalHtml(myBxh, user, divTiers) : ''}
 
         <!-- BỘ LỌC 5 HỆ ĐÀO TẠO CỐ ĐỊNH (2K9, 2K8 Pro, ĐGNL/ĐGTD, 2K11, 2K12) -->
-        <div class="pk9-card" style="padding:0.85rem 1.05rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;">
-            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+        <div class="pk9-card pk9-bxh-filter-card" style="padding:0.85rem 1.05rem;">
+          <div class="pk9-bxh-filter-row" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;min-width:0;max-width:100%;">
+            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;min-width:0;max-width:100%;flex:1 1 260px;">
               <strong style="font-size:0.82rem;color:var(--pk9-text);">🎓 Chọn Hệ Đào Tạo (5 Hệ Độc Lập):</strong>
               <div class="pk9-exam-tabs">
                 ${grades5.map(g => {
@@ -444,7 +444,7 @@
               </div>
             </div>
             ${!isExcludedAdmin && !myBxh.primary_grade_locked && activeGrade !== myBxh.primary_grade ? `
-              <button type="button" class="pk9-btn-exam-primary" data-bxh-lock-primary-grade="${esc(activeGrade)}" style="padding:0.4rem 0.8rem;font-size:0.76rem;">
+              <button type="button" class="pk9-btn-exam-primary" data-bxh-lock-primary-grade="${esc(activeGrade)}" style="padding:0.4rem 0.8rem;font-size:0.76rem;max-width:100%;">
                 📌 Chọn ${esc(activeGrade)} làm Hệ Chính Tuần này
               </button>
             ` : ''}
@@ -500,8 +500,8 @@
         ${!isExcludedAdmin ? renderRivalAndSquadWidgetsHtml(myBxh, activeGrade) : ''}
 
         <!-- THANH CHỌN 3 TẦNG BXH (TẦNG 1: BẢNG ĐẤU 30 • TẦNG 2: TOÀN HỆ TOP 100 • TẦNG 3: 4 PHÓ BẢNG) -->
-        <div class="pk9-exam-toolbar" style="flex-direction:column;align-items:stretch;gap:0.65rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.55rem;">
+        <div class="pk9-exam-toolbar pk9-bxh-toolbar" style="flex-direction:column;align-items:stretch;gap:0.65rem;">
+          <div class="pk9-bxh-toolbar-top" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.55rem;min-width:0;max-width:100%;">
             <div class="pk9-exam-tabs">
               <button type="button" class="pk9-exam-chip ${BXH_UI.layer === 'tier1' ? 'active' : ''}" data-bxh-layer="tier1">
                 🛡️ Tầng 1: Bảng Đấu 30 Người (${esc(curDivObj.icon)} ${esc(curDivObj.name)})
@@ -519,7 +519,7 @@
                 🎯 Cao Thủ Luyện Đề
               </button>
             </div>
-            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+            <div class="pk9-bxh-search-row" style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;min-width:0;max-width:100%;">
               <div class="pk9-exam-search">
                 <span class="pk9-exam-search-icon">🔍</span>
                 <input type="search" id="pk9-lb-search-input" placeholder="Tìm tên, SBD, trường..." value="${esc(BXH_UI.search)}" />
@@ -531,7 +531,7 @@
           </div>
 
           ${BXH_UI.layer === 'tier1' ? `
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.45rem;padding-top:0.45rem;border-top:1px dashed var(--pk9-border);">
+            <div class="pk9-bxh-div-row" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.45rem;padding-top:0.45rem;border-top:1px dashed var(--pk9-border);min-width:0;max-width:100%;">
               <div class="pk9-exam-tabs">
                 ${divTiers.map(dt => `
                   <button type="button" class="pk9-exam-chip ${activeDivision === dt.id ? 'active' : ''}" data-bxh-set-division="${esc(dt.id)}">
@@ -544,7 +544,7 @@
               </div>
             </div>
           ` : BXH_UI.layer === 'tier3' ? `
-            <div style="display:flex;flex-direction:column;gap:0.45rem;padding-top:0.45rem;border-top:1px dashed var(--pk9-border);">
+            <div class="pk9-bxh-div-row" style="display:flex;flex-direction:column;gap:0.45rem;padding-top:0.45rem;border-top:1px dashed var(--pk9-border);min-width:0;max-width:100%;">
               <div class="pk9-exam-tabs">
                 ${subDefs.map(sb => `
                   <button type="button" class="pk9-exam-chip ${BXH_UI.subBoard === sb.id ? 'active' : ''}" data-bxh-set-sub="${esc(sb.id)}">
@@ -622,10 +622,10 @@
 
         <!-- BẢNG DANH SÁCH HỌC VIÊN (BẤM VÀO DÒNG ĐỂ MỞ QUICK INSPECT DRAWER R2) -->
         <div class="pk9-lb-table-wrap">
-          <div class="pk9-lb-row" style="background:var(--pk9-surface-2);font-weight:800;font-size:0.76rem;color:var(--pk9-text-muted);text-transform:uppercase;">
-            <div>Hạng</div>
-            <div>Học viên • Hệ & Trường (Bấm để Soi)</div>
-            <div>${esc(metricTitle)}</div>
+          <div class="pk9-lb-row pk9-lb-head-row" style="background:var(--pk9-surface-2);font-weight:800;font-size:0.76rem;color:var(--pk9-text-muted);text-transform:uppercase;">
+            <div class="pk9-lb-col-rank">Hạng</div>
+            <div class="pk9-lb-col-user">Học viên • Hệ & Trường (Bấm để Soi)</div>
+            <div class="pk9-lb-col-metric">${esc(metricTitle)}</div>
             <div class="hide-mob">Chỉ Số Học Thật</div>
             <div class="hide-mob">Huy Hiệu & Tương Tác</div>
           </div>
@@ -710,7 +710,7 @@
       <div class="pk9-grid-2" style="gap:0.9rem;">
         <!-- VÒNG LẶP 2: RIVAL PIN & ĐUỔI BẮT TOP TRÊN -->
         <div class="pk9-card" style="padding:0.95rem 1.1rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.55rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.55rem;">
             <strong style="font-size:0.9rem;">📌 Rival Pin & Đuổi Bắt Top Trên (Tối đa 3 Đối thủ)</strong>
             <span class="pk9-badge pk9-badge-subj" style="font-size:0.7rem;">Cạnh tranh tầm gần</span>
           </div>
@@ -739,7 +739,7 @@
 
         <!-- VÒNG LẶP 4: STUDY SQUAD 2-4 BẠN CÙNG HỆ -->
         <div class="pk9-card" style="padding:0.95rem 1.1rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.55rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.55rem;">
             <strong style="font-size:0.9rem;">🚩 Study Squad 2–4 Bạn Cùng Hệ (${esc(activeGrade)})</strong>
             <span class="pk9-badge pk9-badge-verified" style="font-size:0.7rem;">Đủ 550 ĐXH → +15% Vàng Rương</span>
           </div>
@@ -754,7 +754,7 @@
                   🎁 Nhận +15% Vàng Squad
                 </button>
               </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.4rem;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:0.4rem;">
                 ${(squad.member_details || []).map(m => `
                   <div style="padding:0.38rem 0.55rem;border-radius:0.6rem;background:var(--pk9-surface);border:1px solid ${m.reached_550 ? 'rgba(16,185,129,0.5)' : 'var(--pk9-border)'};font-size:0.74rem;">
                     <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.reached_550 ? '✅' : '⏳'} ${esc(m.display_name)}</div>
@@ -767,7 +767,7 @@
             <div style="font-size:0.78rem;color:var(--pk9-text-muted);margin-bottom:0.55rem;line-height:1.45;">
               Lập nhóm 2–4 bạn cùng Hệ Chính Tuần (khóa đội hình sau 23:59 Thứ Ba). Khi 100% thành viên đạt Mốc 2 (550 ĐXH), cả đội nhận <b>+15% 🪙 Vàng Rương Tuần</b> & Badge <b>Kéo Nhóm Cùng Tiến</b>!
             </div>
-            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <div class="pk9-squad-actions" style="display:flex;gap:0.45rem;flex-wrap:wrap;">
               <button type="button" class="pk9-btn-exam-primary" data-bxh-squad-create="1" style="padding:0.42rem 0.8rem;font-size:0.76rem;">
                 🚩 Lập Study Squad Mới
               </button>
@@ -812,10 +812,10 @@
 
       return `
         <div class="pk9-lb-row ${isMe ? 'me' : ''} pk9-clickable-profile" data-inspect-profile="1" data-profile-u="${esc(row.is_anonymous ? '' : row.username)}" data-profile-sbd="${esc(row.sbd || '')}" style="cursor:pointer;animation-delay:${Math.min(idx * 0.04, 0.35)}s;" title="Bấm để Soi Hồ Sơ Công Khai của ${esc(row.display_name)}">
-          <div style="font-weight:900;font-size:0.92rem;color:${row.rank <= 3 ? '#d97706' : 'var(--pk9-text)'};">
+          <div class="pk9-lb-col-rank" style="font-weight:900;font-size:0.92rem;color:${row.rank <= 3 ? '#d97706' : 'var(--pk9-text)'};">
             ${rankBadge}
           </div>
-          <div style="display:flex;align-items:center;gap:0.7rem;min-width:0;">
+          <div class="pk9-lb-col-user" style="display:flex;align-items:center;gap:0.58rem;min-width:0;">
             ${window.PK9_RPG_MODELS?.renderAvatarStageHtml ? window.PK9_RPG_MODELS.renderAvatarStageHtml({
               size: 'sm',
               outfitId: row.rpg_outfit_id || 'outfit-scholar',
@@ -828,26 +828,26 @@
             <div class="${esc(row.rpg_frame || 'pk9-frame-bronze')}" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">
               ${row.rpg_outfit ? esc(row.rpg_outfit) : esc((row.display_name || 'K').slice(0, 1).toUpperCase())}
             </div>`}
-            <div style="min-width:0;">
-              <div style="font-weight:800;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:0.35rem;">
-                <span>${esc(row.display_name)} ${row.rpg_pet ? esc(row.rpg_pet) : ''}</span>
-                <span style="font-size:0.72rem;color:var(--pk9-text-muted);">(${esc(row.sbd || `@${row.username}`)})</span>
-                ${isMe ? '<span class="pk9-badge pk9-badge-subj" style="font-size:0.66rem;">Bạn</span>' : ''}
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:800;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:0.28rem;min-width:0;">
+                <span style="overflow:hidden;text-overflow:ellipsis;">${esc(row.display_name)} ${row.rpg_pet ? esc(row.rpg_pet) : ''}</span>
+                <span class="hide-mob" style="font-size:0.72rem;color:var(--pk9-text-muted);">(${esc(row.sbd || `@${row.username}`)})</span>
+                ${isMe ? '<span class="pk9-badge pk9-badge-subj" style="font-size:0.64rem;flex-shrink:0;">Bạn</span>' : ''}
               </div>
-              <div style="font-size:0.74rem;color:var(--pk9-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              <div style="font-size:0.72rem;color:var(--pk9-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                 🏫 ${esc(row.school || 'Học viên Phúc K9')} • Hệ <b>${esc(row.grade || activeGrade)}</b> • ${esc(row.division_tier_icon || '🥉')} ${esc(row.division_tier_name || row.rpg_tier || 'Hạng Đồng')}
               </div>
             </div>
           </div>
-          <div>
-            <div style="font-weight:800;color:var(--pk9-primary);font-size:0.84rem;display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;">
+          <div class="pk9-lb-col-metric" style="min-width:0;">
+            <div class="pk9-lb-metric-val" style="font-weight:800;color:var(--pk9-primary);font-size:0.82rem;display:flex;align-items:center;gap:0.28rem;flex-wrap:wrap;">
               ${BXH_UI.layer === 'tier2_alltime'
-                ? `⚡ ${Number(row.xp || 0)} EXP <span style="font-size:0.72rem;color:var(--pk9-text-muted);">(Lv.${row.level || 1} • Tuần ${Number(row.dxh_week || 0)} ĐXH)</span>`
+                ? `⚡ ${Number(row.xp || 0)} EXP <span class="hide-mob" style="font-size:0.72rem;color:var(--pk9-text-muted);">(Lv.${row.level || 1} • Tuần ${Number(row.dxh_week || 0)} ĐXH)</span>`
                 : BXH_UI.layer === 'legacy_exam'
-                ? `🎯 Đỉnh ${Number(row.bestScore || 0).toFixed(2)}đ <span style="font-size:0.72rem;color:var(--pk9-text-muted);">(TB ${Number(row.avgScore || 0).toFixed(2)}đ)</span>`
+                ? `🎯 ${Number(row.bestScore || 0).toFixed(2)}đ <span class="hide-mob" style="font-size:0.72rem;color:var(--pk9-text-muted);">(TB ${Number(row.avgScore || 0).toFixed(2)}đ)</span>`
                 : BXH_UI.layer === 'tier3' && row.sub_metric
                 ? `🏅 ${esc(row.sub_metric)}`
-                : `🔥 ${Number(row.dxh_week ?? row.weeklyXp ?? 0)} ĐXH Tuần`}
+                : `🔥 ${Number(row.dxh_week ?? row.weeklyXp ?? 0)} ĐXH`}
               ${zoneBadge}
             </div>
             <div class="pk9-topic-track" style="height:0.35rem;margin-top:0.25rem;">

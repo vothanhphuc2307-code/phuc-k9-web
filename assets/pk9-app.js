@@ -575,7 +575,7 @@
   }
 
   function switchTab(tabId, options = {}) {
-    const validTabs = ['home', 'lectures', 'exams', 'leaderboard', 'docs', 'khoa-chui', 'archive', 'flashcards', 'community', 'planner', 'ai', 'missions', 'journey', 'shop', 'periodic', 'idcard', 'admin'];
+    const validTabs = ['home', 'lectures', 'exams', 'leaderboard', 'docs', 'khoa-chui', 'archive', 'flashcards', 'community', 'planner', 'ai', 'music', 'missions', 'journey', 'shop', 'periodic', 'idcard', 'admin'];
     const prevTab = APP.activeTab;
     const target = validTabs.includes(tabId) ? tabId : 'home';
 
@@ -650,6 +650,11 @@
     if (target === 'community') renderCommunityTab();
     if (target === 'planner') renderPlannerTab();
     if (target === 'ai') renderAiTab();
+    if (target === 'music' && window.PK9_MUSIC) {
+      window.PK9_MUSIC.renderStudio();
+    } else if (window.PK9_MUSIC && typeof window.PK9_MUSIC.onLeaveTab === 'function') {
+      window.PK9_MUSIC.onLeaveTab();
+    }
     if (['missions', 'journey', 'shop', 'periodic', 'idcard'].includes(target) && window.PK9_RPG) {
       window.PK9_RPG.renderTab(target);
     }
@@ -5059,6 +5064,7 @@
     community: '🤝 Cộng đồng',
     planner: '⏱️ Pomodoro 9+',
     ai: '🤖 Trợ lý AI',
+    music: '🎧 Music Studio 4K',
     admin: '🛡️ Admin Pro'
   };
 
@@ -9717,9 +9723,20 @@
     try {
       const onbKey = getTutorialStorageKey(APP.user ? 'member' : 'guest');
       if (!localStorage.getItem(onbKey) && !document.querySelector('.pk9-ban-overlay')) {
-        setTimeout(() => {
-          openGameTutorial(APP.user ? 'member' : 'guest', 0);
-        }, 720);
+        const launchTut = () => {
+          setTimeout(() => {
+            if (!document.querySelector('.pk9-ban-overlay') && !document.getElementById('pk9-audio-welcome-modal')) {
+              openGameTutorial(APP.user ? 'member' : 'guest', 0);
+            }
+          }, 350);
+        };
+        if (window.PK9_AMBIENCE && typeof window.PK9_AMBIENCE.isWelcomeOpen === 'function' && window.PK9_AMBIENCE.isWelcomeOpen()) {
+          window.addEventListener('pk9-audio-welcome-closed', launchTut, { once: true });
+        } else {
+          setTimeout(() => {
+            openGameTutorial(APP.user ? 'member' : 'guest', 0);
+          }, 720);
+        }
       }
     } catch {}
 
@@ -9730,7 +9747,7 @@
       if (duelCode && window.PK9_EXAM_CENTER?.openDuelByCode) {
         switchTab('exams', { force: true });
         window.PK9_EXAM_CENTER.openDuelByCode(duelCode);
-      } else if (tabParam && ['home', 'lectures', 'exams', 'leaderboard', 'docs', 'khoa-chui', 'archive', 'flashcards', 'community', 'planner', 'ai', 'missions', 'journey', 'shop', 'periodic', 'idcard'].includes(tabParam)) {
+      } else if (tabParam && ['home', 'lectures', 'exams', 'leaderboard', 'docs', 'khoa-chui', 'archive', 'flashcards', 'community', 'planner', 'ai', 'music', 'missions', 'journey', 'shop', 'periodic', 'idcard'].includes(tabParam)) {
         switchTab(tabParam, { force: true });
       }
       if (window.PK9_BXH_ECOSYSTEM && typeof window.PK9_BXH_ECOSYSTEM.bootFromUrlParams === 'function') {

@@ -531,37 +531,37 @@ html.pk9-doc-hidden * {
   animation: pk9LightningSnap 1.8s linear infinite;
 }
 
-/* ---------- HOLOGRAPHIC STUDENT ID CARD BACKGROUNDS ---------- */
+/* ---------- HOLOGRAPHIC STUDENT ID CARD BACKGROUNDS (4K WALLPAPER EDITION) ---------- */
 .pk9-cardbg-ocean {
-  background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.32), transparent 45%), linear-gradient(135deg, #0f172a, #1d4ed8 58%, #0d9488);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(29, 78, 216, 0.56) 58%, rgba(13, 148, 136, 0.62)), url('/assets/wallpapers/wp-mountain-exam.webp') center/cover no-repeat;
 }
 
 .pk9-cardbg-emerald {
-  background: radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.34), transparent 45%), linear-gradient(135deg, #064e3b, #059669 58%, #14b8a6);
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.74), rgba(5, 150, 105, 0.56) 58%, rgba(20, 184, 166, 0.62)), url('/assets/wallpapers/wp-forest-calm.webp') center/cover no-repeat;
 }
 
 .pk9-cardbg-sakura {
-  background: radial-gradient(circle at 82% 20%, rgba(244, 114, 182, 0.38), transparent 48%), linear-gradient(135deg, #1e1b4b, #4c1d95 52%, #be185d);
+  background: linear-gradient(135deg, rgba(30, 27, 75, 0.72), rgba(76, 29, 149, 0.56) 52%, rgba(190, 24, 93, 0.6)), url('/assets/wallpapers/wp-sakura-dusk.webp') center/cover no-repeat;
 }
 
 .pk9-cardbg-sunset {
-  background: radial-gradient(circle at 82% 18%, rgba(253, 224, 71, 0.3), transparent 45%), linear-gradient(135deg, #7c2d12, #ea580c 55%, #db2777);
+  background: linear-gradient(135deg, rgba(124, 45, 18, 0.72), rgba(234, 88, 12, 0.54) 55%, rgba(219, 39, 119, 0.58)), url('/assets/wallpapers/wp-sunset-fire.webp') center/cover no-repeat;
 }
 
 .pk9-cardbg-crimson {
-  background: radial-gradient(circle at 80% 22%, rgba(248, 113, 113, 0.42), transparent 42%), linear-gradient(135deg, #18080b, #7f1d1d 55%, #be123c);
+  background: linear-gradient(135deg, rgba(24, 8, 11, 0.74), rgba(127, 29, 29, 0.58) 55%, rgba(190, 18, 60, 0.6)), url('/assets/wallpapers/wp-sunset-fire.webp') center/cover no-repeat;
 }
 
 .pk9-cardbg-cyber {
-  background: radial-gradient(circle at 84% 16%, rgba(34, 211, 238, 0.32), transparent 45%), linear-gradient(135deg, #1e1b4b, #6d28d9 60%, #ec4899);
+  background: linear-gradient(135deg, rgba(30, 27, 75, 0.72), rgba(109, 40, 217, 0.56) 60%, rgba(236, 72, 153, 0.54)), url('/assets/wallpapers/wp-neon-ai.webp') center/cover no-repeat;
 }
 
 .pk9-cardbg-starlight {
-  background: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.38), transparent 45%), radial-gradient(circle at 84% 78%, rgba(168, 85, 247, 0.42), transparent 48%), linear-gradient(135deg, #060919, #1e1b4b 52%, #312e81);
+  background: linear-gradient(135deg, rgba(6, 9, 25, 0.74), rgba(30, 27, 75, 0.58) 52%, rgba(49, 46, 129, 0.58)), url('/assets/wallpapers/wp-nebula-bxh.webp') center/cover no-repeat;
 }
 
 .pk9-cardbg-royal {
-  background: radial-gradient(circle at 82% 18%, rgba(251, 191, 36, 0.38), transparent 42%), linear-gradient(135deg, #09090b 0%, #1c1917 50%, #78350f 100%);
+  background: linear-gradient(135deg, rgba(9, 9, 11, 0.74) 0%, rgba(28, 25, 23, 0.6) 50%, rgba(120, 53, 15, 0.68) 100%), url('/assets/wallpapers/wp-sakura-dusk.webp') center/cover no-repeat;
   border-color: rgba(251, 191, 36, 0.55) !important;
 }
 
